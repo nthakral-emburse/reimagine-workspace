@@ -194,7 +194,7 @@ Also say which kind of Epic this is:
 
 After the survey, write one section that explains how the feature worked before
 enterprise-web and the aggregator existed: mercury, Apollo and the services behind Apollo.
-It describes classic only. What reimagine has today belongs in "Each repo today".
+It describes classic only. What reimagine has today goes in the section after it.
 Someone who has never opened the classic code should finish it knowing which system does
 what. It has these six parts, in this order:
 
@@ -223,6 +223,38 @@ Rules for this section:
 - When something could not be found, list it under "Could not determine" at the end of
   the section. Do not guess.
 - If classic has no such feature, write one line saying so and leave the six parts out.
+
+### Reimagine architecture today — one section, written from the survey
+
+Right after "Classic architecture", write a second section that explains the existing
+architecture: what enterprise-web and the aggregator do for this feature today, before
+this Epic changes anything. It has these four parts, in this order:
+
+1. **The systems and how they connect.** One diagram in a code block: enterprise-web, the
+   aggregator, and Apollo and each service the aggregator calls for this feature, with an
+   arrow for each call. Under it, a table with one row per system and what it does for
+   this feature today.
+2. **The path of each action today.** A table with one row per user action the Epic
+   touches, the same actions as part 2 of "Classic architecture". Three columns: the
+   aggregator endpoint enterprise-web calls, what the aggregator calls behind it, and a
+   status. The status is one of "Works", "The API works, no screen uses it" or "Not
+   built".
+3. **Which classic rules reimagine has today.** A table with one row per rule from part 4
+   of "Classic architecture". For each rule, write one of: "Built in enterprise-web",
+   "Built in the aggregator", "Applies already" (it runs on a server the aggregator
+   calls) or "Not built".
+4. **What is missing.** Three to six bullets. Each names one gap this Epic fills and the
+   contract change or story that fills it.
+
+Rules for this section:
+
+- It describes reimagine only. How classic works stays in "Classic architecture".
+- No file citations here. Every statement must be backed by a cited line in "Each repo
+  today". If it is not, add the cited line there or remove the statement.
+- "Works" and "Applies already" come from reading the code. When it was not run in a
+  deployed environment, write "not tested" under the table.
+- If reimagine has nothing for this feature yet, say so in one line and keep parts 1
+  and 4.
 
 ## 3. Write the contract — once
 
@@ -510,18 +542,21 @@ In this order:
    what happens on each action, how the data is stored, where each rule runs, settings
    and flags, and weak points. It covers mercury, Apollo and the services behind Apollo,
    not reimagine.
-6. **Each repo today** — the survey from step 2, with its file citations.
-7. **Parity or standard-setting** — one line and why.
-8. **The contract** — from step 3, in full, including whether it is breaking, and the
+6. **Reimagine architecture today** — the four parts from step 2, in one section: the
+   systems, the path of each action today, which classic rules reimagine has, and what
+   is missing. It covers enterprise-web and the aggregator, not classic.
+7. **Each repo today** — the survey from step 2, with its file citations.
+8. **Parity or standard-setting** — one line and why.
+9. **The contract** — from step 3, in full, including whether it is breaking, and the
    permission key that gates each new screen, action, and endpoint.
-9. **Proposed stories** — from step 6, numbered. Start with the count and the table of
-   existing tickets with the suggested action for each. Then one section per story.
-10. **Order of work** — what goes first, what can run in parallel, what blocks what. Name
+10. **Proposed stories** — from step 6, numbered. Start with the count and the table of
+    existing tickets with the suggested action for each. Then one section per story.
+11. **Order of work** — what goes first, what can run in parallel, what blocks what. Name
     the first ticket that delivers something visible; it should not be last.
-11. **Risks** — what could go wrong that reading the code could not settle.
-12. **Open questions** — numbered, each saying which repo it affects and whether it blocks.
-13. **Done means** — testable statements for the whole Epic.
-14. **What happens next** — the table below, filled in for the real tickets.
+12. **Risks** — what could go wrong that reading the code could not settle.
+13. **Open questions** — numbered, each saying which repo it affects and whether it blocks.
+14. **Done means** — testable statements for the whole Epic.
+15. **What happens next** — the table below, filled in for the real tickets.
 
 | Ticket | Next step |
 | --- | --- |
@@ -536,6 +571,7 @@ This is your own pass, not an approval. Confirm every line before printing:
 
 - [ ] Every repo has a "today" section citing two or more of its own files
 - [ ] "Classic architecture" has all six parts from step 2, describes classic only, and every statement in it has a cited line in "Each repo today"
+- [ ] "Reimagine architecture today" has all four parts from step 2, describes reimagine only, and every statement in it has a cited line in "Each repo today"
 - [ ] `api-contracts` was checked for an existing description of this endpoint
 - [ ] Any Figma link was opened, and the states it shows became frontend acceptance criteria
 - [ ] Every story with frontend work answers all four checklist items: functional ACs, permissions and customer configuration, screen context, and accessibility

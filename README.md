@@ -161,6 +161,7 @@ Give it a Jira Epic key. It reads the code across every repo the Epic touches, w
 The document it produces includes:
 - A plain-language summary (no jargon)
 - One section on the classic architecture: how the feature worked in mercury, Apollo and the services behind Apollo, before enterprise-web and the aggregator
+- One section on the reimagine architecture today: what enterprise-web and the aggregator already do for the feature, and what is missing
 - A survey of every repo touched, with file citations
 - The API contract — written once so every repo builds against the same shape
 - A numbered list of stories with work by repo, acceptance criteria, dependencies, and a rough size
