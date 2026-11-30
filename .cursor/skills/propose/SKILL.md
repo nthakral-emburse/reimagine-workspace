@@ -15,7 +15,7 @@ A Jira key, a Jira URL, or a feature described in plain language.
 - Do not write product code. The only file you produce is `notes/<ticket-id>/proposal.md`, where
   `<ticket-id>` is the lowercased Jira key (e.g. `notes/mer-81951/proposal.md`). The review and
   handoff for the same ticket go in the same folder.
-- `repos/legacy/` is read-only. Never stage an edit there.
+- `repos/classic/` is read-only. Never stage an edit there.
 - The ticket says what someone wants. Only the code says what exists. Never describe
   current behavior from the ticket text.
 - Do not make a recommendation about a repo you have not read. Saying "out of scope"
@@ -28,14 +28,14 @@ A Jira key, a Jira URL, or a feature described in plain language.
 
 ## Where the code lives
 
-- `repos/new/enterprise-web-aggregator` — Java aggregator (EWA)
-- `repos/new/enterprise-web` — React SPA
-- `repos/legacy/mercury`, `repos/legacy/apollo` — current production behavior, read-only
+- `repos/reimagine/enterprise-web-aggregator` — Java aggregator (EWA)
+- `repos/reimagine/enterprise-web` — React SPA
+- `repos/classic/mercury`, `repos/classic/apollo` — current production behavior, read-only
 
-## Reading legacy
+## Reading classic
 
-Do not read legacy files in this conversation. Dispatch the `legacy-reader` subagent
-once per legacy repo and work from its report. Brief it with the feature and any known
+Do not read classic files in this conversation. Dispatch the `classic-reader` subagent
+once per classic repo and work from its report. Brief it with the feature and any known
 entry points from `notes/survey/mercury-routes.csv`.
 
 Ask it for RULES, not screens: what determines each status, count, or label; what is
@@ -43,7 +43,7 @@ excluded; what is gated by a permission or feature flag. Every claim it returns 
 a file path and line number — claims it cannot cite come back under "Could not
 determine", and those become open questions, not assertions.
 
-`repos/legacy/` is excluded from indexing, so semantic search will not reach it. The
+`repos/classic/` is excluded from indexing, so semantic search will not reach it. The
 subagent greps and opens files by path.
 
 ## Steps
@@ -90,7 +90,7 @@ Say which this ticket is.
 - **Parity** — mercury's behavior is the target. Match it.
 - **Standard-setting** — mercury is an inventory of what can happen, not a model to
   copy. Error handling, loading states, and validation are usually this. Use the
-  `legacy-reader` report to learn what can fail; do not carry their presentation forward.
+  `classic-reader` report to learn what can fail; do not carry their presentation forward.
 
 ### 6. Write `notes/<ticket-id>/proposal.md`
 
@@ -102,7 +102,7 @@ Say which this ticket is.
   `Not applicable — <reason>`. Mark each criterion that is not in the ticket text `(derived)`. Do
   not renumber after approval, because `/pr-review` checks the PR against these ids.
   - aggregator: one decision per implementation rule `API-20` to `API-31` in
-    `repos/new/enterprise-web-aggregator/docs/standards/api-design.md`, named by the rule. For
+    `repos/reimagine/enterprise-web-aggregator/docs/standards/api-design.md`, named by the rule. For
     example: `API-27: needs expense:report:recall; a report from another customer returns 404`.
   - enterprise-web, using `docs/architecture/permissions.md` and `docs/architecture/page-awareness.md`
     in that repo:

@@ -3,7 +3,7 @@
   "hooks": {
     "preToolUse": [
       {
-        "command": "python3 tools/hooks/deny_legacy_writes.py",
+        "command": "python3 tools/hooks/deny_classic_writes.py",
         "matcher": "Write|Delete|StrReplace|MultiEdit|Edit|EditNotebook|Shell",
         "failClosed": true
       }

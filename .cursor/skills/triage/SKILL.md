@@ -1,6 +1,6 @@
 ---
 name: triage
-description: Given a Jira bug, trace the request through every layer it passes (new repos, Apollo, mercury), find the root cause with file citations, and write one reviewable fix plan to notes/<scope-id>/triage.md, plus findings.md when legacy is involved. Never writes product code. Never edits Jira.
+description: Given a Jira bug, trace the request through every layer it passes (reimagine repos, Apollo, mercury), find the root cause with file citations, and write one reviewable fix plan to notes/<scope-id>/triage.md, plus findings.md when classic is involved. Never writes product code. Never edits Jira.
 ---
 
 # triage
@@ -21,9 +21,9 @@ A Jira key, a Jira URL, or a bug described in plain language.
 
 - Do not create, edit, comment on, or transition Jira issues.
 - Do not write product code or tests. The only files you produce are
-  `notes/<scope-id>/triage.md` and, when legacy is involved, `notes/<scope-id>/findings.md`.
-- `repos/legacy/` is read-only. Never stage an edit there and never suggest a legacy patch as
-  an action. A legacy cause becomes a finding with a decision.
+  `notes/<scope-id>/triage.md` and, when classic is involved, `notes/<scope-id>/findings.md`.
+- `repos/classic/` is read-only. Never stage an edit there and never suggest a classic patch as
+  an action. A classic cause becomes a finding with a decision.
 - The ticket says what someone saw. Only the code says why. Never state a cause from the
   ticket text, a Slack quote, or a comment, however confident it sounds. Treat those as
   hypotheses to confirm or reject, and say which.
@@ -35,20 +35,20 @@ A Jira key, a Jira URL, or a bug described in plain language.
 
 | Repo | What it is |
 | --- | --- |
-| `repos/new/enterprise-web` | React frontend (reimagine) |
-| `repos/new/enterprise-web-aggregator` | Java aggregator (EWA) |
-| `repos/new/api-contracts` | OpenAPI specs |
-| `repos/new/qa-enterprise` | Playwright UI tests: hard-coded URLs, test ids, selectors |
-| `repos/new/qa-automation` | API tests |
-| `repos/legacy/apollo`, `repos/legacy/mercury` | Classic, and the server in front of everything. Read-only |
+| `repos/reimagine/enterprise-web` | React frontend (reimagine) |
+| `repos/reimagine/enterprise-web-aggregator` | Java aggregator (EWA) |
+| `repos/reimagine/api-contracts` | OpenAPI specs |
+| `repos/reimagine/qa-enterprise` | Playwright UI tests: hard-coded URLs, test ids, selectors |
+| `repos/reimagine/qa-automation` | API tests |
+| `repos/classic/apollo`, `repos/classic/mercury` | Classic, and the server in front of everything. Read-only |
 
-The request path is in `notes/survey/architecture.md`. Every page and API call in the new
+The request path is in `notes/survey/architecture.md`. Every page and API call in the reimagine
 experience passes through Apollo first. A bug that shows up in enterprise-web can start in Apollo.
 
-## Reading legacy
+## Reading classic
 
-Do not read legacy files in this conversation. Dispatch the `legacy-reader` subagent once
-per legacy repo and work from its report. Brief it with:
+Do not read classic files in this conversation. Dispatch the `classic-reader` subagent once
+per classic repo and work from its report. Brief it with:
 - the exact symptom (address, action, what happened, what was expected)
 - the case that works, so it can look for what tells the two apart
 - known entry points from `notes/survey/mercury-routes.csv`
@@ -58,8 +58,8 @@ session and permission checks, feature flags, and whether each is hard-coded or
 configured. Every claim it returns carries a file path and line number. Claims it cannot
 cite come back under "Could not determine", and those become open questions, not causes.
 
-`repos/legacy/` is not indexed, so search will not reach it. The subagent greps and opens
-files by path. Record the legacy commit you read against: `git -C repos/legacy/<repo> rev-parse HEAD`.
+`repos/classic/` is not indexed, so search will not reach it. The subagent greps and opens
+files by path. Record the classic commit you read against: `git -C repos/classic/<repo> rev-parse HEAD`.
 
 ## Steps
 
@@ -93,8 +93,8 @@ For each layer, find the code that handles this request and say whether it could
 the symptom. Do not stop at the repo the ticket names.
 
 Dispatch these in parallel, in one message:
-- one `Explore` agent for the new repos (including the QA repos)
-- one `legacy-reader` per legacy repo on the path
+- one `Explore` agent for the reimagine repos (including the QA repos)
+- one `classic-reader` per classic repo on the path
 
 Brief each with the symptom, the working case, and the layers to check.
 
@@ -104,7 +104,7 @@ Brief each with the symptom, the working case, and the layers to check.
   the rsbuild dev server serves every `/ent-web/*` address straight from the app, so
   bugs caused by Apollo do not reproduce locally. Say plainly whether local reproduction is
   possible, and why.
-- **With a test:** if the cause is in new code, describe the failing test that would show
+- **With a test:** if the cause is in reimagine code, describe the failing test that would show
   it: file, setup, assertion. Do not write it. The implementer does, as the first step of the fix.
 - **In a deployed environment:** list the exact steps, and the evidence that would confirm
   the cause, such as a network capture, a log line with its text, or a response header. Do
@@ -123,15 +123,15 @@ Brief each with the symptom, the working case, and the layers to check.
 
 - **The same cause:** what else hits it? Other routes, screens, or calls that match the same
   rule. List them, or say you searched and found none.
-- **The fix:** what depends on whatever the fix would change? Search the new repos and both
+- **The fix:** what depends on whatever the fix would change? Search the reimagine repos and both
   QA repos for addresses, test ids, selectors, API fields, translation keys, and stored
   values. List every hit with file and line.
 
 ### 7. Choose where the fix goes
 
-- **Cause in a new repo:** fix it there.
-- **Cause in legacy:** legacy stays as it is. Write a finding (see step 8). Plan a fix in
-  the new repos that works around it. If no workaround exists, say so and stop.
+- **Cause in a reimagine repo:** fix it there.
+- **Cause in classic:** classic stays as it is. Write a finding (see step 8). Plan a fix in
+  the reimagine repos that works around it. If no workaround exists, say so and stop.
 - **Fix needs a new or changed endpoint:** stop. Say that this is `/propose` work, and then
   `/contract` work.
 - **More than one reasonable fix shape**, such as which name, which layer, or whether to keep
@@ -167,15 +167,15 @@ for example `mer-85636-receipts-tab-refresh`.
 - **Definition of done:** testable statements tagged by repo. Include a deployed-environment
   check whenever local reproduction is impossible.
 
-**`findings.md`** (only when legacy behaviour is part of the cause or the blast radius).
+**`findings.md`** (only when classic behaviour is part of the cause or the blast radius).
 Follow the existing format (see `notes/mer-85636-receipts-tab-refresh/findings.md`):
 - one heading per finding: `## F<n>. <what is wrong>`
 - **What**, with citations
 - **Why it matters**
-- **Decision**: what the new repos do, and that legacy stays as it is
+- **Decision**: what the reimagine repos do, and that classic stays as it is
 - a closing **Could not determine** section
 
-Name the legacy commit the citations come from.
+Name the classic commit the citations come from.
 
 ### 9. Pre-flight
 
@@ -184,10 +184,10 @@ This is your own check before stopping. It is not an approval. If any line fails
 - The root cause cites file and line for every confirmed step
 - The root cause explains the working case
 - Every ticket hypothesis is confirmed or rejected
-- Every layer on the request path was checked, and legacy was read only through
-  `legacy-reader`
+- Every layer on the request path was checked, and classic was read only through
+  `classic-reader`
 - The blast radius covers both QA repos
-- No step of the fix plan touches `repos/legacy/`
+- No step of the fix plan touches `repos/classic/`
 - Local reproduction is stated as possible or impossible, with the reason
 - Every open question names its repo and says whether it blocks
 - The plain summary contains no jargon
