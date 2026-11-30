@@ -156,21 +156,23 @@ After approval it creates the Epics in Jira under MER-73162 with the `reimagine`
 
 **When to use:** at the start of an Epic, whether or not it already has tickets.
 
-Give it a Jira Epic key. It reads the code across every repo the Epic touches, writes a single planning document at `notes/<epic-id>/refine.md`, and proposes a set of stories for your review. Every story is checked against a story checklist: one outcome, the right size, testable acceptance criteria, a title that says the outcome. When the Epic already has tickets, it suggests what to do with each one: keep, update, merge, split or close. A story can touch more than one repo, and gets one sub-task per repo only when different people do the work in each. Nothing is created or changed in Jira until you explicitly approve the split.
+Give it a Jira Epic key. It reads the code across every repo the Epic touches, writes a single planning document at `notes/<epic-id>/refine.md`, saves how classic behaves in `notes/<epic-id>/classic.md`, and proposes a set of stories for your review. Every story is checked against a story checklist: one outcome, the right size, testable acceptance criteria, a title that says the outcome. When the Epic already has tickets, it suggests what to do with each one: keep, update, merge, split or close. A story can touch more than one repo, and gets one sub-task per repo only when different people do the work in each. Nothing is created or changed in Jira until you explicitly approve the split.
 
 The document it produces includes:
 - A plain-language summary (no jargon)
-- One section on the classic architecture: how the feature worked in mercury, Apollo and the services behind Apollo, before enterprise-web and the aggregator
+- A short summary of how classic does it, with a link to `classic.md`
 - One section on the reimagine architecture today: what enterprise-web and the aggregator already do for the feature, and what is missing
 - A survey of every repo touched, with file citations
 - The API contract — written once so every repo builds against the same shape
 - A numbered list of stories with work by repo, acceptance criteria, dependencies, and a rough size
 - Permissions, screen-context, and accessibility notes for every story with frontend work
 
+`classic.md` holds how the feature worked in mercury, Apollo and the services behind Apollo, before enterprise-web and the aggregator: the systems, what happens on each action, where each rule runs, settings and flags, and the cited findings. It is written once per Epic. `/propose` reads it for every ticket and reads the classic code only for what it does not answer.
+
 Workflow after `/refine`:
 
 ```
-/refine <epic-key>          → notes/<epic-id>/refine.md
+/refine <epic-key>          → notes/<epic-id>/refine.md and classic.md
     you approve the split
 /contract <epic-id>         → OpenAPI PR in api-contracts  (merge this first)
 /propose <ticket-key>       → one proposal per ticket, covering every repo it touches
@@ -182,7 +184,7 @@ Workflow after `/refine`:
 
 **When to use:** after the contract PR is merged, before implementation starts on any individual Story.
 
-Give it a Jira ticket key (or plain-language description). It reads the code in every repo the ticket touches and writes `notes/<ticket-id>/proposal.md` — a reviewable, implementation-ready design for that one ticket. Its first line is `Status: Draft`; a person approves it by changing that line to `Status: Approved — <name>, <date>`.
+Give it a Jira ticket key (or plain-language description). It reads the code in every repo the ticket touches. For classic behaviour it reuses the Epic's `classic.md` and reads the classic code only for what that file does not answer. It writes `notes/<ticket-id>/proposal.md` — a reviewable, implementation-ready design for that one ticket. Its first line is `Status: Draft`; a person approves it by changing that line to `Status: Approved — <name>, <date>`.
 
 The proposal includes:
 - A plain summary (readable by anyone, not just engineers)
@@ -262,13 +264,13 @@ Feature idea or Confluence doc
 Epics created in Jira under MER-73162
     │
     ▼
-/refine <epic-key>          Read code, write refine.md, propose ticket split → notes/<epic-id>/refine.md
+/refine <epic-key>          Read code, write refine.md and classic.md, propose ticket split → notes/<epic-id>/
     │  (you approve)
     ▼
 /contract <epic-id>         Translate contract → OpenAPI YAML, lint, stop
     │  (you open the PR in api-contracts, check it with /pr-review, and merge it)
     ▼
-/propose <ticket-key>       Per-ticket deep survey + proposal (backend & frontend in parallel)
+/propose <ticket-key>       Per-ticket deep survey + proposal (backend & frontend in parallel); classic comes from classic.md
     │  (you approve)
     ▼
 implement                   Done inside each individual repo

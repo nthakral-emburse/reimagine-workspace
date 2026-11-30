@@ -14,7 +14,8 @@ A Jira key, a Jira URL, or a feature described in plain language.
 - Do not create, edit, or transition Jira issues.
 - Do not write product code. The only file you produce is `notes/<ticket-id>/proposal.md`, where
   `<ticket-id>` is the lowercased Jira key (e.g. `notes/mer-81951/proposal.md`). The review and
-  handoff for the same ticket go in the same folder.
+  handoff for the same ticket go in the same folder. The one exception is the Epic's
+  `classic.md`: you add to it what you learn about classic (see "Reading classic").
 - `repos/classic/` is read-only. Never stage an edit there.
 - The ticket says what someone wants. Only the code says what exists. Never describe
   current behavior from the ticket text.
@@ -34,9 +35,44 @@ A Jira key, a Jira URL, or a feature described in plain language.
 
 ## Reading classic
 
-Do not read classic files in this conversation. Dispatch the `classic-reader` subagent
-once per classic repo and work from its report. Brief it with the feature and any known
-entry points from `notes/survey/mercury-routes.csv`.
+Do not read classic files in this conversation. Classic is read only through the
+`classic-reader` subagent.
+
+### First, reuse the Epic's `classic.md`
+
+`/refine` saves what it learned about classic in `notes/<epic-id>/classic.md`. Use it
+before dispatching anything, in this order:
+
+1. **Find it.** The Epic folder is the one whose `refine.md` lists this ticket's key in
+   its ticket table, or whose name starts with the lowercased key of the ticket's parent
+   Epic. If there is no such folder, or it has no `classic.md`, go to "When there is no
+   `classic.md`".
+2. **Read it in full**, including "Could not determine".
+3. **Check it is current.** Compare the commit recorded for each classic repo with that
+   repo's commit now (`mani run shas` prints them). If one differs, ask `classic-reader`
+   which of the files cited under "Findings" changed between the two commits, and have it
+   read only those again.
+4. **List what this ticket needs from classic.** Write each question as one line, and
+   mark it "answered", with the part of `classic.md` that answers it, or "not answered".
+5. **Dispatch `classic-reader` only for the questions marked "not answered".** That
+   includes anything under "Could not determine" that this ticket depends on. If every
+   question is answered, dispatch nothing.
+6. **Add what you learn to `classic.md`:** the new cited lines under "Findings", a
+   correction where the code differs from the file, and a row in "What was read" with
+   today's date, the commit and this ticket's key. Leave the parts you did not re-read
+   as they are.
+7. **In the proposal, point to `classic.md`.** Name the part that holds each classic rule
+   this ticket depends on. Do not restate the file.
+
+### When there is no `classic.md`
+
+Dispatch the `classic-reader` subagent once per classic repo and work from its report.
+Brief it with the feature and any known entry points from
+`notes/survey/mercury-routes.csv`.
+
+### How to brief `classic-reader`
+
+This applies to every dispatch, with or without a `classic.md`.
 
 Ask it for RULES, not screens: what determines each status, count, or label; what is
 excluded; what is gated by a permission or feature flag. Every claim it returns carries
@@ -81,6 +117,10 @@ A section with no citations from its own repo means the step was skipped.
 Sequencing is decided later, in step 6. You may recommend one surface goes first.
 You may not skip surveying a surface because you plan to sequence it later.
 
+For classic, the Epic's `classic.md` is the survey. Follow "Reading classic": reuse the
+file, and dispatch `classic-reader` only for what it does not answer. The reimagine repos are
+always read fresh. They change every day, and `classic.md` says nothing about them.
+
 To learn a repo quickly: read its `AGENTS.md` and `.cursor/rules/*.mdc` first, then
 confirm against source. Rules describe intent; source describes reality.
 
@@ -90,7 +130,8 @@ Say which this ticket is.
 - **Parity** — mercury's behavior is the target. Match it.
 - **Standard-setting** — mercury is an inventory of what can happen, not a model to
   copy. Error handling, loading states, and validation are usually this. Use the
-  `classic-reader` report to learn what can fail; do not carry their presentation forward.
+  Epic's `classic.md`, or the `classic-reader` report when there is none, to learn what can
+  fail; do not carry their presentation forward.
 
 ### 6. Write `notes/<ticket-id>/proposal.md`
 
@@ -194,6 +235,9 @@ fails, go back.
 - Every enum field is marked strict or extensible, with all known values listed
 - Every non-obvious shape decision is stated explicitly with a rationale
 - Any Confluence or prior design found in step 2 is named, with conflicts called out
+- If the Epic has a `classic.md`, it was read before anything was dispatched,
+  `classic-reader` was asked only the questions it does not answer, and what was learned
+  was added to it
 
 ### 8. Stop
 Print the file path and the plain summary. Then print:
