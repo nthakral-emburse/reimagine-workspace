@@ -190,6 +190,40 @@ Also say which kind of Epic this is:
 - **Parity** — match what mercury does today
 - **Standard-setting** — mercury shows what can go wrong, but do not copy how it presents it
 
+### Classic architecture — one section, written from the survey
+
+After the survey, write one section that explains how the feature worked before
+enterprise-web and the aggregator existed: mercury, Apollo and the services behind Apollo.
+It describes classic only. What reimagine has today belongs in "Each repo today".
+Someone who has never opened the legacy code should finish it knowing which system does
+what. It has these six parts, in this order:
+
+1. **The systems and how they connect.** One diagram in a code block: mercury, Apollo, and
+   each service or store behind Apollo, with an arrow for each call. Under it, a table with
+   one row per system: what it is, and what it does for this feature.
+2. **What happens on each action.** For each user action the Epic touches, numbered steps
+   from the click to the stored result: what mercury does in the browser, the call it
+   sends, what Apollo does with that call, and what each service does.
+3. **How the data is stored.** The records involved and the fields that relate them, in
+   three to eight bullets.
+4. **Where each rule runs.** A table with one row per rule and where it runs: browser,
+   Apollo, or a named service. Add a row for each check that nobody makes.
+5. **Settings and flags.** A table with one row per customer setting, permission and
+   feature flag: its kind, where it is checked, and its effect.
+6. **Weak points of this design.** Three to seven bullets on what a client other than
+   mercury has to work around.
+
+Rules for this section:
+
+- Read the legacy code through `legacy-reader` only, as in "Reading legacy" above.
+- No file citations here. Every statement must be backed by a cited line under the
+  classic part of "Each repo today". If it is not, add the cited line there or remove the
+  statement.
+- Write what the code does, not what a ticket or a Confluence page says it does.
+- When something could not be found, list it under "Could not determine" at the end of
+  the section. Do not guess.
+- If classic has no such feature, write one line saying so and leave the six parts out.
+
 ## 3. Write the contract — once
 
 Do this whenever more than one repo shares a shape: an endpoint, a response body, an error
@@ -390,6 +424,13 @@ any story fails.
     contract ticket. If the Epic already has a technical design or contract story, use
     that one. Add more when parts of the contract can merge separately, for example one
     per group of endpoints, so a story waits only for the part of the contract it uses.
+11. **Sub-tasks only when needed.** A story has no sub-tasks unless both of these are
+    true: it touches more than one repo, and different people will do the work in each
+    repo, for example a team with separate backend and frontend developers. Then it gets
+    one sub-task per repo, holding that repo's lines from "Work by repo". The acceptance
+    criteria stay on the story. If you do not know who will do the work, propose no
+    sub-tasks and list under the ticket table the stories that could take them.
+    Sub-tasks never replace splitting a story that is larger than L (item 2).
 
 Then check the set as a whole:
 
@@ -435,6 +476,7 @@ Each story needs:
 | **Repos** | Every repo it touches |
 | **Ask** | One sentence |
 | **Work by repo** | A few lines under each repo it touches. Not a design: `propose` does that |
+| **Sub-tasks** | "None", or one per repo with the person or role that does it, as decided by checklist item 11 |
 | **Acceptance criteria** | Testable. If you cannot write them, the split is wrong — go back. For a spike: the artifact produced and the question answered |
 | **Out of scope** | What a reader would assume is included but is not |
 | **Depends on** | Other tickets in this list, by number |
@@ -464,18 +506,22 @@ In this order:
 3. **Existing designs** — Confluence pages and Figma screens found, and every place the
    code disagrees with them. Link the Figma file and list the states it shows.
 4. **Tickets already open** — from step 1 with what each one covers, or "none".
-5. **Each repo today** — the survey from step 2, with its file citations.
-6. **Parity or standard-setting** — one line and why.
-7. **The contract** — from step 3, in full, including whether it is breaking, and the
+5. **Classic architecture** — the six parts from step 2, in one section: the systems,
+   what happens on each action, how the data is stored, where each rule runs, settings
+   and flags, and weak points. It covers mercury, Apollo and the services behind Apollo,
+   not reimagine.
+6. **Each repo today** — the survey from step 2, with its file citations.
+7. **Parity or standard-setting** — one line and why.
+8. **The contract** — from step 3, in full, including whether it is breaking, and the
    permission key that gates each new screen, action, and endpoint.
-8. **Proposed stories** — from step 6, numbered. Start with the count and the table of
+9. **Proposed stories** — from step 6, numbered. Start with the count and the table of
    existing tickets with the suggested action for each. Then one section per story.
-9. **Order of work** — what goes first, what can run in parallel, what blocks what. Name
-   the first ticket that delivers something visible; it should not be last.
-10. **Risks** — what could go wrong that reading the code could not settle.
-11. **Open questions** — numbered, each saying which repo it affects and whether it blocks.
-12. **Done means** — testable statements for the whole Epic.
-13. **What happens next** — the table below, filled in for the real tickets.
+10. **Order of work** — what goes first, what can run in parallel, what blocks what. Name
+    the first ticket that delivers something visible; it should not be last.
+11. **Risks** — what could go wrong that reading the code could not settle.
+12. **Open questions** — numbered, each saying which repo it affects and whether it blocks.
+13. **Done means** — testable statements for the whole Epic.
+14. **What happens next** — the table below, filled in for the real tickets.
 
 | Ticket | Next step |
 | --- | --- |
@@ -489,6 +535,7 @@ In this order:
 This is your own pass, not an approval. Confirm every line before printing:
 
 - [ ] Every repo has a "today" section citing two or more of its own files
+- [ ] "Classic architecture" has all six parts from step 2, describes classic only, and every statement in it has a cited line in "Each repo today"
 - [ ] `api-contracts` was checked for an existing description of this endpoint
 - [ ] Any Figma link was opened, and the states it shows became frontend acceptance criteria
 - [ ] Every story with frontend work answers all four checklist items: functional ACs, permissions and customer configuration, screen context, and accessibility
@@ -498,6 +545,7 @@ This is your own pass, not an approval. Confirm every line before printing:
 - [ ] Every item in the Epic's scope maps to a story, and every story maps to an item
 - [ ] Every existing ticket has a suggested action (keep, update, merge, split or close) and a reason
 - [ ] No QA automation ticket is proposed
+- [ ] Every story says "Sub-tasks: none" or lists one sub-task per repo, as decided by checklist item 11
 - [ ] An Epic with a contract has at least one contract ticket, and every story that uses the contract depends on the contract ticket that covers its shape
 - [ ] Every ticket has testable acceptance criteria
 - [ ] The contract says whether it is breaking or non-breaking
@@ -548,6 +596,15 @@ For each new story in the proposed table, call `createJiraIssue`:
 - **Description:** the full acceptance criteria, out-of-scope, repo, and any notes from the table — in plain text or markdown
 - **Parent:** the Epic key (sets the child-of-Epic link)
 
+For each approved sub-task, on a new story or an existing ticket, call `createJiraIssue`:
+
+- **Issue type:** Sub-task
+- **Parent:** the story's key
+- **Summary:** the story title followed by the repo, for example "Itemize manually and by night: enterprise-web"
+- **Description:** that repo's lines from "Work by repo", and one line saying the acceptance criteria are on the story
+
+Create a sub-task only when the user approved it. Do not set an assignee.
+
 Create all tickets before adding any links. Record each created key as you go.
 
 ### 9b. Add dependency links
@@ -571,6 +628,7 @@ Fetch each created ticket from Jira and confirm:
 | Every "Depends on" relationship has a matching Blocks link | Without links, teams start the wrong things first |
 | Every existing ticket shows its approved action: the comment, the new text, the link, or the new status | An action that only half applied leaves two tickets disagreeing |
 | Every contract ticket is linked as a blocker on every story that uses it | Most commonly missed link |
+| Every approved sub-task exists under its story, one per repo | A sub-task created at the top level looks like a separate story |
 | Stories with frontend work have all four checklist sections | Permissions, screen context, and a11y are the ones most often dropped |
 
 If anything is wrong, fix it directly via Jira before continuing.
