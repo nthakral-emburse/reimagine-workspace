@@ -14,13 +14,14 @@ Read for this document: the Epic and its eight child tickets, the Confluence pag
 | `repos/classic/apollo` (read only) | `master` at `3fd046a`, read through a subagent |
 | mercury and the expense service (read only) | `master` as of 2026-11-12, findings carried over from `epic.md` section 2c |
 
-**Re-checked on 2026-12-01, before the contract.** Only what the contract depends on was read again. Classic was not.
+**Re-checked on 2026-12-01, before the contract.** Only what the contract depends on was read again. Of classic, only the customer service was read, for open question 8.
 
 | Repo | Commit re-checked | What changed since the first read |
 | --- | --- | --- |
 | `repos/reimagine/api-contracts` | `main` at `4f4c9e4`, release v2.11.0 | One line item can now be updated with a JSON Patch, and path parameters are shared. See "Each repo today" |
 | `repos/reimagine/enterprise-web-aggregator` | `main` at `57c8089` (1.137.0) | It now pins contract 2.11.0. Nothing was added for itemization |
 | `repos/reimagine/enterprise-web` | `main` at `9d090b4d` (1.104.0) | It still pins contract 2.6.0. Nothing was added for itemization |
+| `customer` (the customer service, read only) | `master` at `4a33455`, read through a subagent from a clone outside `repos/` | First read. It answers open question 8 |
 
 ## Glossary
 
@@ -473,10 +474,21 @@ Read through a subagent. `ERC` stands for `repos/classic/apollo/cr-apollo/src/ma
 - `enableBulkRespondChildCompliance` is checked only in the browser (`mercury/js/common/views/ComplianceView.js:1497`). `usingConditionalHotelItemization` is also enforced on the server (`ERC:836-839`; `ExpenseSubmitServiceImpl.java:247-254`).
 - **Folio:** Apollo adds `children` to a transaction on `GET /expenseTransactions/{id}` when a flag is on (`repos/classic/apollo/cr-apollo/src/main/java/com/chromeriver/apollo/controller/ExpenseTransactionController.java:406-417,467-471`). A folio line with no mapped expense type gets no type name. No server code for AI folio was found in Apollo or the expense service.
 
+**Customer service** (read on 2026-12-01)
+
+Paths are in the `customer` repo, cited as the subagent reported them.
+
+- **The expense preferences call returns the customer's whole settings row.** `GET /v1/customers/{customerId}/expense/preferences` returns the `CustomerExpensePreferences` record, which is one row of `tbl_CustomerExpenseData` (`customer-service/.../controller/CustomerController.java:253-273`; `CustomerDAOImpl.java:100-102`; `customer-domain/.../CustomerExpensePreferences.java:22-28`). This is the call the aggregator already makes.
+- **`enableBulkRespondChildCompliance` is in that response.** It is a true or false value that can also be empty (`CustomerExpensePreferences.java:53`). An empty value is left out of the JSON, because the service drops nulls (`CustomerConfigWeb.java:33`; `CustomerObjectMapper.java:25,42`). So a customer who never set it gets no such key.
+- **`usingConditionalHotelItemization` is always present**, as true or false (`CustomerExpensePreferences.java:34-35`).
+- **The two AI folio settings are in the same response:** `enableGenAiFolio` (`CustomerExpensePreferences.java:90-91`) and `enableHotelFolioConsolidation` (`:96-97`).
+- **Nothing else decides the value.** There is no feature flag, permission check or cache on this call (`CustomerController.java:253-273`; `CustomerServiceImpl.java:149-167`).
+- **A customer with no settings row gets an error, not an empty answer.** The service throws, and the call answers 500 (`CustomerServiceImpl.java:157-158`; `CustomerGlobalController.java:60-67`).
+
 **Could not determine**
 
 - Which of Apollo's two save paths production customers run.
-- Whether customer-service returns `enableBulkRespondChildCompliance` and the AI folio setting in the expense preferences the aggregator already reads.
+- The database column behind `enableBulkRespondChildCompliance`, and how many production customers have it empty. The `customer` repo has no table definitions. A database check would settle both.
 - What a folio line looks like as the transaction service returns it, and where AI folio itemization runs.
 - Whether a delegate's session makes the report owner the acting person. Only code comments say so.
 
@@ -1085,14 +1097,14 @@ T1 contract (MER-91638)
 
 | # | Question | For | Affects | Blocks |
 | --- | --- | --- | --- | --- |
-| 1 | When does AI folio itemization run, where are the children created, and which setting turns it on (`EnableGenAiFolio`, or the flag `mer_71808_emburse_sparkle_folio_itemization_1`)? Is folio consolidation part of this Epic? No server code for it is in Apollo or the expense service. | Product and engineering | aggregator, reimagine | T4, and the AI status in T6 |
+| 1 | When does AI folio itemization run, where are the children created, and which setting turns it on (`EnableGenAiFolio`, or the flag `mer_71808_emburse_sparkle_folio_itemization_1`)? Is folio consolidation part of this Epic? No server code for it is in Apollo or the expense service. Customer-service returns both `enableGenAiFolio` and `enableHotelFolioConsolidation` in the expense preferences the aggregator already reads, so either can be served once product names the one to use. | Product and engineering | aggregator, reimagine | T4, and the AI status in T6 |
 | 2 | Keep classic's rule that an expense can be saved with a remaining amount? The code allows the save, shows HC01 and blocks submit. The Confluence page says the save is blocked. | Product | reimagine | One criterion in T3 |
 | 3 | Is itemizing non-hotel expense types in scope? Classic allows any type with `itemizationMosaic`, and the design shows car rental. | Product | reimagine | No |
 | 4 | MER-89780 criterion 8 says applying an explanation must not save the line or re-run the rules. Today an explanation can only be saved by saving the line, and every save re-runs the rules. Drop the criterion? | Product | reimagine | That criterion in T5 |
 | 5 | Design gaps: the nightly form, the empty, loading and failed states, a report that is not editable, the "apply to all" control, and one name for "Add item" and "Itemize". | Design | reimagine | T3 part 2, T6 |
 | 6 | Which Apollo save path do production customers run (`MercuryCallingExpenseToSaveLine`)? | Engineering | aggregator | No, but it decides T2's error handling |
 | 7 | Where does the currency rounding fix run? The read does not return converted amounts today. My recommendation is the aggregator, at the end of a group save, because it can read the parent and all children from Apollo. | Engineering | aggregator, reimagine | One criterion (converted amounts add up) |
-| 8 | Does customer-service return `enableBulkRespondChildCompliance` in the expense preferences the aggregator already reads? | Engineering | aggregator | The setting in T2 that T5 needs |
+| 8 | **Answered on 2026-12-01: yes.** Customer-service returns `enableBulkRespondChildCompliance` in the expense preferences the aggregator already reads. It leaves the key out when the customer never set it, so the aggregator returns false for a missing key, as the contract says ("False when off or unset"). See "Customer service" under "Each repo today". | Engineering | aggregator | No |
 | 9 | Is 100 children per call the right limit? A 30-night stay with four charges is 120 children. | Engineering | aggregator, reimagine | No |
 | 10 | Confirm: delegates acting for the owner can itemize, approvers cannot. | Product | reimagine | No |
 | 11 | What should happen to a folio line with no mapped expense type? Classic creates a child with no type. | Product | reimagine | One criterion in T4 |
