@@ -1,4 +1,4 @@
-# possible status values: core, new, unknown
+# possible status values: core, reimagine, unknown
 # name                                 url                                                                  status
 2025-pythian-docs                    git@github.com:Chrome-River/2025-pythian-docs.git                    unknown
 3mr_analysis                         git@github.com:Chrome-River/3mr_analysis.git                         unknown
@@ -13,7 +13,7 @@ analytics                            git@github.com:Chrome-River/analytics.git  
 analytics-reporting                  git@github.com:Chrome-River/analytics-reporting.git                  unknown
 analytics-sync                       git@github.com:Chrome-River/analytics-sync.git                       unknown
 ansible                              git@github.com:Chrome-River/ansible.git                              unknown
-api-contracts                        git@github.com:nthakral-emburse/api-contracts.git                    new
+api-contracts                        git@github.com:Chrome-River/api-contracts.git                    reimagine
 apollo                               git@github.com:Chrome-River/Apollo.git                               core
 approval-notifier                    git@github.com:Chrome-River/approval-notifier.git                    unknown
 as-artifactory-automation            git@github.com:Chrome-River/as-artifactory-automation.git            unknown
@@ -88,8 +88,8 @@ emburse-looker-em                    git@github.com:Chrome-River/emburse-looker-
 emburse-looker-int                   git@github.com:Chrome-River/emburse-looker-int.git                   unknown
 enterprise-gradle-plugins            git@github.com:Chrome-River/enterprise-gradle-plugins.git            unknown
 enterprise-requirements              git@github.com:Chrome-River/enterprise-requirements.git              unknown
-enterprise-web                       git@github.com:Chrome-River/enterprise-web.git                       new
-enterprise-web-aggregator            git@github.com:Chrome-River/enterprise-web-aggregator.git            new
+enterprise-web                       git@github.com:Chrome-River/enterprise-web.git                       reimagine
+enterprise-web-aggregator            git@github.com:Chrome-River/enterprise-web-aggregator.git            reimagine
 entity                               git@github.com:Chrome-River/entity.git                               unknown
 entityapi                            git@github.com:Chrome-River/entityapi.git                            unknown
 envoy-log-analysis                   git@github.com:Chrome-River/envoy-log-analysis.git                   unknown
@@ -208,8 +208,8 @@ prism                                git@github.com:Chrome-River/prism.git      
 props                                git@github.com:Chrome-River/props.git                                unknown
 pt-automation                        git@github.com:Chrome-River/pt-automation.git                        unknown
 push-notification                    git@github.com:Chrome-River/push-notification.git                    unknown
-qa-automation                        git@github.com:Chrome-River/qa-automation.git                        new
-qa-enterprise                        git@github.com:Chrome-River/qa-enterprise.git                        new
+qa-automation                        git@github.com:Chrome-River/qa-automation.git                        reimagine
+qa-enterprise                        git@github.com:Chrome-River/qa-enterprise.git                        reimagine
 queue-client                         git@github.com:Chrome-River/queue-client.git                         unknown
 rate                                 git@github.com:Chrome-River/rate.git                                 unknown
 receipt-translate                    git@github.com:Chrome-River/receipt-translate.git                    unknown

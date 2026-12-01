@@ -1,7 +1,7 @@
 ---
 paths:
-  - "repos/new/*/src/**/*.{ts,tsx}"
-  - "repos/new/*/packages/**/*.{ts,tsx}"
+  - "repos/reimagine/*/src/**/*.{ts,tsx}"
+  - "repos/reimagine/*/packages/**/*.{ts,tsx}"
 ---
 
 # Design principles

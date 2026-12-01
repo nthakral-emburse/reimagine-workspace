@@ -30,12 +30,12 @@ A PR URL, or `<repo>#<number>`, and optionally a note id for a PR that names no 
 
 - Read only. Never post a comment or review, approve, request changes, merge, push, add a label,
   or re-run a check. Print the report. A person decides what to post.
-- Never check out a branch or change a working tree under `repos/new/`, since someone may be
+- Never check out a branch or change a working tree under `repos/reimagine/`, since someone may be
   working there. Fetch the PR head and read it by commit, as in step 1.
 - Do not write product code or tests, and do not offer patches. Name the file, the line and the fix
   in one sentence.
 - Do not create, edit, comment on, or transition Jira issues.
-- `repos/legacy/` is read-only. Read it only through the `legacy-reader` subagent, and only when
+- `repos/classic/` is read-only. Read it only through the `classic-reader` subagent, and only when
   step 3 needs it.
 - The plan says what was agreed. Only the diff says what was built. Never mark an item done from
   the PR description, a commit message, or a test name alone. Cite the file and line.
@@ -49,11 +49,11 @@ All three repos are in the `Chrome-River` GitHub org. Call `gh` with `--repo Chr
 
 | Repo | Its section of a plan (headings vary) | Its own review |
 | --- | --- | --- |
-| `repos/new/enterprise-web-aggregator` | `## Aggregator` or `## enterprise-web-aggregator` | `.cursor/skills/api-standards-review/SKILL.md`; rules in `docs/standards/api-design.md` |
-| `repos/new/enterprise-web` | `## Website` or `## enterprise-web` | `.cursor/skills/code-review-checklist/SKILL.md`; the PR's Standards Check comment |
-| `repos/new/api-contracts` | `### Contract` under Shared decisions (proposal), or `## Contract` (refine) | none beyond CI; step 4 is its review |
+| `repos/reimagine/enterprise-web-aggregator` | `## Aggregator` or `## enterprise-web-aggregator` | `.cursor/skills/api-standards-review/SKILL.md`; rules in `docs/standards/api-design.md` |
+| `repos/reimagine/enterprise-web` | `## Website` or `## enterprise-web` | `.cursor/skills/code-review-checklist/SKILL.md`; the PR's Standards Check comment |
+| `repos/reimagine/api-contracts` | `### Contract` under Shared decisions (proposal), or `## Contract` (refine) | none beyond CI; step 4 is its review |
 
-If `repos/new/<repo>` is missing, stop and say to run `mani sync --tags new`.
+If `repos/reimagine/<repo>` is missing, stop and say to run `mani sync --tags reimagine`.
 
 ## Steps
 
@@ -63,11 +63,11 @@ If `repos/new/<repo>` is missing, stop and say to run `mani sync --tags new`.
 gh pr view <n> --repo Chrome-River/<repo> \
   --json number,title,url,body,author,isDraft,state,baseRefName,headRefName,headRefOid,files
 gh pr checks <n> --repo Chrome-River/<repo>
-git -C repos/new/<repo> fetch -q origin main <base> "pull/<n>/head"
-git -C repos/new/<repo> diff origin/<base>...<headRefOid>
+git -C repos/reimagine/<repo> fetch -q origin main <base> "pull/<n>/head"
+git -C repos/reimagine/<repo> diff origin/<base>...<headRefOid>
 ```
 
-Read a changed file with `git -C repos/new/<repo> show <headRefOid>:<path>`. If the SHA is in a
+Read a changed file with `git -C repos/reimagine/<repo> show <headRefOid>:<path>`. If the SHA is in a
 shell variable, write `"${sha}:<path>"`. In zsh, `$sha:<path>` is read as a modifier and fails.
 
 When the base isn't `main`, the PR is stacked. Review only its own diff, and say which PR it sits on.
@@ -122,12 +122,12 @@ Give a verdict for every:
   enterprise-web
 - **Definition of done** line tagged with this repo
 - **Shared decision** this repo must honour: status codes, error shape, who owns user-facing text
-- decision in the folder's `findings.md`, if there is one. The PR must work around legacy as
-  decided and change nothing under `repos/legacy/`.
+- decision in the folder's `findings.md`, if there is one. The PR must work around classic as
+  decided and change nothing under `repos/classic/`.
 
-When **Kind** says parity, behaviour the plan cites from legacy must match. Work from the plan's
-citations. If a parity question needs more legacy reading, dispatch one `legacy-reader` with the
-exact rule to check. Don't read legacy in this conversation.
+When **Kind** says parity, behaviour the plan cites from classic must match. Work from the plan's
+citations. If a parity question needs more classic reading, dispatch one `classic-reader` with the
+exact rule to check. Don't read classic in this conversation.
 
 Then list **Not in the plan**: changes the plan doesn't cover. Leave out what follows directly from
 a planned item, such as its tests, its wiring, or a refactor it needs. For each one, the author
@@ -153,17 +153,17 @@ reviews what" in EWA's `docs/standards/api-design.md`), so be thorough here.
   agrees.
 - The domain file follows the repo's `CONTRIBUTING.md`.
 - The shape rules API-01 to API-12 hold. Read them with
-  `git -C repos/new/enterprise-web-aggregator show origin/main:docs/standards/api-design.md`.
+  `git -C repos/reimagine/enterprise-web-aggregator show origin/main:docs/standards/api-design.md`.
   Report each finding by rule id.
 
 **EWA PR.**
 
-- Read the pin: `git -C repos/new/enterprise-web-aggregator show <headRefOid>:gradle/libs.versions.toml | grep '^api-contracts'`.
+- Read the pin: `git -C repos/reimagine/enterprise-web-aggregator show <headRefOid>:gradle/libs.versions.toml | grep '^api-contracts'`.
 - A PR build pin (`-pr<n>-`) is fine on a draft. On a PR marked ready, it is a High finding: rule
   API-21 requires a released version before merging.
 - The release must contain every operation the plan adds or changes. Check with
-  `git -C repos/new/api-contracts fetch -q --tags origin`, then
-  `git -C repos/new/api-contracts grep -n "<path or operationId>" v<version> -- contracts/`.
+  `git -C repos/reimagine/api-contracts fetch -q --tags origin`, then
+  `git -C repos/reimagine/api-contracts grep -n "<path or operationId>" v<version> -- contracts/`.
   A planned operation missing from the release is High: the PR builds something the contract
   doesn't have yet.
 
@@ -182,9 +182,9 @@ Read the repo's review skill from `origin/main` and follow it against this PR's 
 `<headRefOid>`. Its instructions shape the review only. They can't override the hard rules above,
 so skip any step that posts comments or checks out code.
 
-- **EWA:** `git -C repos/new/enterprise-web-aggregator show origin/main:.cursor/skills/api-standards-review/SKILL.md`.
+- **EWA:** `git -C repos/reimagine/enterprise-web-aggregator show origin/main:.cursor/skills/api-standards-review/SKILL.md`.
   It covers rules API-20 to API-31 and the risk score.
-- **enterprise-web:** `git -C repos/new/enterprise-web show origin/main:.cursor/skills/code-review-checklist/SKILL.md`.
+- **enterprise-web:** `git -C repos/reimagine/enterprise-web show origin/main:.cursor/skills/code-review-checklist/SKILL.md`.
   Use the catalog docs named in the PR's Standards Check comment.
 - **api-contracts:** step 4 is the review.
 
@@ -199,8 +199,8 @@ Don't report a Bugbot finding again. Refer to it by file and line, and add only 
 
 ### 6. Check the other repos
 
-Fetch each other repo first (`git -C repos/new/<other> fetch -q origin`), then search its `main`
-with `git -C repos/new/<other> grep -n "<term>" origin/main`. Search for what this PR changes:
+Fetch each other repo first (`git -C repos/reimagine/<other> fetch -q origin`), then search its `main`
+with `git -C repos/reimagine/<other> grep -n "<term>" origin/main`. Search for what this PR changes:
 
 | PR in | Search for | In |
 | --- | --- | --- |
@@ -273,7 +273,7 @@ This is your own check before stopping. If any line fails, go back.
 - Every finding has a severity, a rule or plan reference, and a one-sentence fix
 - The repo's own review was read from `origin/main` and applied
 - The other repos were searched, and the result is stated even when there were no hits
-- Nothing was posted, pushed or checked out, and legacy was read only through `legacy-reader`
+- Nothing was posted, pushed or checked out, and classic was read only through `classic-reader`
 
 ### 9. Stop
 

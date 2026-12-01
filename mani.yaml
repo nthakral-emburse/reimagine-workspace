@@ -11,1632 +11,1632 @@ specs:
     ignore_non_existing: true
 
 targets:
-  legacy:
-    tags: [legacy]
-  new:
-    tags: [new]
+  classic:
+    tags: [classic]
+  reimagine:
+    tags: [reimagine]
 
 tasks:
   shas:
     desc: "Record the exact commit every finding came from"
-    target: legacy
+    target: classic
     spec: fast
     cmd: git rev-parse HEAD
 
   lock-readonly:
-    desc: "Make pushes to legacy repos fail"
-    target: legacy
+    desc: "Make pushes to classic repos fail"
+    target: classic
     spec: fast
     cmd: git remote set-url --push origin DISABLED-READ-ONLY
 
   check-readonly:
     desc: "Confirm the push URL is disabled"
-    target: legacy
+    target: classic
     spec: fast
     cmd: git remote get-url --push origin
 
 projects:
   2025-pythian-docs:
-    path: repos/legacy/2025-pythian-docs
+    path: repos/classic/2025-pythian-docs
     url: git@github.com:Chrome-River/2025-pythian-docs.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/2025-pythian-docs.git repos/legacy/2025-pythian-docs
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/2025-pythian-docs.git repos/classic/2025-pythian-docs
   3mr_analysis:
-    path: repos/legacy/3mr_analysis
+    path: repos/classic/3mr_analysis
     url: git@github.com:Chrome-River/3mr_analysis.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/3mr_analysis.git repos/legacy/3mr_analysis
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/3mr_analysis.git repos/classic/3mr_analysis
   aces-async:
-    path: repos/legacy/aces-async
+    path: repos/classic/aces-async
     url: git@github.com:Chrome-River/aces-async.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/aces-async.git repos/legacy/aces-async
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/aces-async.git repos/classic/aces-async
   activity-log:
-    path: repos/legacy/activity-log
+    path: repos/classic/activity-log
     url: git@github.com:Chrome-River/activity-log.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/activity-log.git repos/legacy/activity-log
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/activity-log.git repos/classic/activity-log
   admin-app:
-    path: repos/legacy/admin-app
+    path: repos/classic/admin-app
     url: git@github.com:Chrome-River/admin-app.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/admin-app.git repos/legacy/admin-app
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/admin-app.git repos/classic/admin-app
   aggregator:
-    path: repos/legacy/aggregator
+    path: repos/classic/aggregator
     url: git@github.com:Chrome-River/aggregator.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/aggregator.git repos/legacy/aggregator
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/aggregator.git repos/classic/aggregator
   agile:
-    path: repos/legacy/agile
+    path: repos/classic/agile
     url: git@github.com:Chrome-River/agile.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/agile.git repos/legacy/agile
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/agile.git repos/classic/agile
   allocation:
-    path: repos/legacy/allocation
+    path: repos/classic/allocation
     url: git@github.com:Chrome-River/allocation.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/allocation.git repos/legacy/allocation
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/allocation.git repos/classic/allocation
   allocationapi:
-    path: repos/legacy/allocationapi
+    path: repos/classic/allocationapi
     url: git@github.com:Chrome-River/allocationapi.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/allocationapi.git repos/legacy/allocationapi
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/allocationapi.git repos/classic/allocationapi
   analytics:
-    path: repos/legacy/analytics
+    path: repos/classic/analytics
     url: git@github.com:Chrome-River/analytics.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/analytics.git repos/legacy/analytics
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/analytics.git repos/classic/analytics
   analytics-reporting:
-    path: repos/legacy/analytics-reporting
+    path: repos/classic/analytics-reporting
     url: git@github.com:Chrome-River/analytics-reporting.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/analytics-reporting.git repos/legacy/analytics-reporting
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/analytics-reporting.git repos/classic/analytics-reporting
   analytics-sync:
-    path: repos/legacy/analytics-sync
+    path: repos/classic/analytics-sync
     url: git@github.com:Chrome-River/analytics-sync.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/analytics-sync.git repos/legacy/analytics-sync
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/analytics-sync.git repos/classic/analytics-sync
   ansible:
-    path: repos/legacy/ansible
+    path: repos/classic/ansible
     url: git@github.com:Chrome-River/ansible.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/ansible.git repos/legacy/ansible
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/ansible.git repos/classic/ansible
   api-contracts:
-    path: repos/new/api-contracts
-    url: git@github.com:nthakral-emburse/api-contracts.git
-    tags: [new]
+    path: repos/reimagine/api-contracts
+    url: git@github.com:Chrome-River/api-contracts.git
+    tags: [reimagine]
   apollo:
-    path: repos/legacy/apollo
+    path: repos/classic/apollo
     url: git@github.com:Chrome-River/Apollo.git
-    tags: [legacy, core]
+    tags: [classic, core]
     single_branch: true
-    clone: git clone --single-branch git@github.com:Chrome-River/Apollo.git repos/legacy/apollo
+    clone: git clone --single-branch git@github.com:Chrome-River/Apollo.git repos/classic/apollo
   approval-notifier:
-    path: repos/legacy/approval-notifier
+    path: repos/classic/approval-notifier
     url: git@github.com:Chrome-River/approval-notifier.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/approval-notifier.git repos/legacy/approval-notifier
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/approval-notifier.git repos/classic/approval-notifier
   as-artifactory-automation:
-    path: repos/legacy/as-artifactory-automation
+    path: repos/classic/as-artifactory-automation
     url: git@github.com:Chrome-River/as-artifactory-automation.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/as-artifactory-automation.git repos/legacy/as-artifactory-automation
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/as-artifactory-automation.git repos/classic/as-artifactory-automation
   atlas-superjob:
-    path: repos/legacy/atlas-superjob
+    path: repos/classic/atlas-superjob
     url: git@github.com:Chrome-River/atlas-superjob.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/atlas-superjob.git repos/legacy/atlas-superjob
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/atlas-superjob.git repos/classic/atlas-superjob
   audit:
-    path: repos/legacy/audit
+    path: repos/classic/audit
     url: git@github.com:Chrome-River/audit.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/audit.git repos/legacy/audit
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/audit.git repos/classic/audit
   authentication:
-    path: repos/legacy/authentication
+    path: repos/classic/authentication
     url: git@github.com:Chrome-River/authentication.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/authentication.git repos/legacy/authentication
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/authentication.git repos/classic/authentication
   authorization:
-    path: repos/legacy/authorization
+    path: repos/classic/authorization
     url: git@github.com:Chrome-River/authorization.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/authorization.git repos/legacy/authorization
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/authorization.git repos/classic/authorization
   authorized-user:
-    path: repos/legacy/authorized-user
+    path: repos/classic/authorized-user
     url: git@github.com:Chrome-River/authorized-user.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/authorized-user.git repos/legacy/authorized-user
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/authorized-user.git repos/classic/authorized-user
   automation-core:
-    path: repos/legacy/automation-core
+    path: repos/classic/automation-core
     url: git@github.com:Chrome-River/automation-core.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/automation-core.git repos/legacy/automation-core
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/automation-core.git repos/classic/automation-core
   automation-customer-config:
-    path: repos/legacy/automation-customer-config
+    path: repos/classic/automation-customer-config
     url: git@github.com:Chrome-River/automation-customer-config.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/automation-customer-config.git repos/legacy/automation-customer-config
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/automation-customer-config.git repos/classic/automation-customer-config
   automerge:
-    path: repos/legacy/automerge
+    path: repos/classic/automerge
     url: git@github.com:Chrome-River/automerge.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/automerge.git repos/legacy/automerge
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/automerge.git repos/classic/automerge
   aws-configure-profile:
-    path: repos/legacy/aws-configure-profile
+    path: repos/classic/aws-configure-profile
     url: git@github.com:Chrome-River/aws-configure-profile.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/aws-configure-profile.git repos/legacy/aws-configure-profile
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/aws-configure-profile.git repos/classic/aws-configure-profile
   az-opinionated-agentic-workspace:
-    path: repos/legacy/az-opinionated-agentic-workspace
+    path: repos/classic/az-opinionated-agentic-workspace
     url: git@github.com:Chrome-River/az-opinionated-agentic-workspace.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/az-opinionated-agentic-workspace.git repos/legacy/az-opinionated-agentic-workspace
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/az-opinionated-agentic-workspace.git repos/classic/az-opinionated-agentic-workspace
   ba-cron-config:
-    path: repos/legacy/ba-cron-config
+    path: repos/classic/ba-cron-config
     url: git@github.com:Chrome-River/ba-cron-config.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/ba-cron-config.git repos/legacy/ba-cron-config
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/ba-cron-config.git repos/classic/ba-cron-config
   boomi-infrastructure:
-    path: repos/legacy/boomi-infrastructure
+    path: repos/classic/boomi-infrastructure
     url: git@github.com:Chrome-River/boomi-infrastructure.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/boomi-infrastructure.git repos/legacy/boomi-infrastructure
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/boomi-infrastructure.git repos/classic/boomi-infrastructure
   budget:
-    path: repos/legacy/budget
+    path: repos/classic/budget
     url: git@github.com:Chrome-River/budget.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/budget.git repos/legacy/budget
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/budget.git repos/classic/budget
   budgetapi:
-    path: repos/legacy/budgetapi
+    path: repos/classic/budgetapi
     url: git@github.com:Chrome-River/budgetapi.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/budgetapi.git repos/legacy/budgetapi
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/budgetapi.git repos/classic/budgetapi
   butler:
-    path: repos/legacy/butler
+    path: repos/classic/butler
     url: git@github.com:Chrome-River/butler.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/butler.git repos/legacy/butler
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/butler.git repos/classic/butler
   butler-lambdas:
-    path: repos/legacy/butler-lambdas
+    path: repos/classic/butler-lambdas
     url: git@github.com:Chrome-River/butler-lambdas.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/butler-lambdas.git repos/legacy/butler-lambdas
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/butler-lambdas.git repos/classic/butler-lambdas
   butler-mule:
-    path: repos/legacy/butler-mule
+    path: repos/classic/butler-mule
     url: git@github.com:Chrome-River/butler-mule.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/butler-mule.git repos/legacy/butler-mule
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/butler-mule.git repos/classic/butler-mule
   camel-common:
-    path: repos/legacy/camel-common
+    path: repos/classic/camel-common
     url: git@github.com:Chrome-River/camel-common.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/camel-common.git repos/legacy/camel-common
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/camel-common.git repos/classic/camel-common
   camel-kratos:
-    path: repos/legacy/camel-kratos
+    path: repos/classic/camel-kratos
     url: git@github.com:Chrome-River/camel-kratos.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/camel-kratos.git repos/legacy/camel-kratos
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/camel-kratos.git repos/classic/camel-kratos
   capture-email:
-    path: repos/legacy/capture-email
+    path: repos/classic/capture-email
     url: git@github.com:Chrome-River/capture-email.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/capture-email.git repos/legacy/capture-email
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/capture-email.git repos/classic/capture-email
   cards:
-    path: repos/legacy/cards
+    path: repos/classic/cards
     url: git@github.com:Chrome-River/cards.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/cards.git repos/legacy/cards
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/cards.git repos/classic/cards
   cf-argo-system_git-source:
-    path: repos/legacy/cf-argo-system_git-source
+    path: repos/classic/cf-argo-system_git-source
     url: git@github.com:Chrome-River/cf-argo-system_git-source.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/cf-argo-system_git-source.git repos/legacy/cf-argo-system_git-source
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/cf-argo-system_git-source.git repos/classic/cf-argo-system_git-source
   chatops:
-    path: repos/legacy/chatops
+    path: repos/classic/chatops
     url: git@github.com:Chrome-River/ChatOps.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/ChatOps.git repos/legacy/chatops
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/ChatOps.git repos/classic/chatops
   chemo-tool:
-    path: repos/legacy/chemo-tool
+    path: repos/classic/chemo-tool
     url: git@github.com:Chrome-River/chemo-tool.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/chemo-tool.git repos/legacy/chemo-tool
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/chemo-tool.git repos/classic/chemo-tool
   chronos:
-    path: repos/legacy/chronos
+    path: repos/classic/chronos
     url: git@github.com:Chrome-River/chronos.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/chronos.git repos/legacy/chronos
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/chronos.git repos/classic/chronos
   cm:
-    path: repos/legacy/cm
+    path: repos/classic/cm
     url: git@github.com:Chrome-River/cm.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/cm.git repos/legacy/cm
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/cm.git repos/classic/cm
   codefresh-cicd:
-    path: repos/legacy/codefresh-cicd
+    path: repos/classic/codefresh-cicd
     url: git@github.com:Chrome-River/codefresh-cicd.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/codefresh-cicd.git repos/legacy/codefresh-cicd
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/codefresh-cicd.git repos/classic/codefresh-cicd
   config-infrastructure:
-    path: repos/legacy/config-infrastructure
+    path: repos/classic/config-infrastructure
     url: git@github.com:Chrome-River/config-infrastructure.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/config-infrastructure.git repos/legacy/config-infrastructure
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/config-infrastructure.git repos/classic/config-infrastructure
   configs:
-    path: repos/legacy/configs
+    path: repos/classic/configs
     url: git@github.com:Chrome-River/Configs.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/Configs.git repos/legacy/configs
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/Configs.git repos/classic/configs
   configuration:
-    path: repos/legacy/configuration
+    path: repos/classic/configuration
     url: git@github.com:Chrome-River/configuration.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/configuration.git repos/legacy/configuration
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/configuration.git repos/classic/configuration
   copy-customer:
-    path: repos/legacy/copy-customer
+    path: repos/classic/copy-customer
     url: git@github.com:Chrome-River/copy-customer.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/copy-customer.git repos/legacy/copy-customer
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/copy-customer.git repos/classic/copy-customer
   core:
-    path: repos/legacy/core
+    path: repos/classic/core
     url: git@github.com:Chrome-River/core.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/core.git repos/legacy/core
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/core.git repos/classic/core
   core-data-upload-lambdas:
-    path: repos/legacy/core-data-upload-lambdas
+    path: repos/classic/core-data-upload-lambdas
     url: git@github.com:Chrome-River/core-data-upload-lambdas.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/core-data-upload-lambdas.git repos/legacy/core-data-upload-lambdas
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/core-data-upload-lambdas.git repos/classic/core-data-upload-lambdas
   cr-cursor-dashboard:
-    path: repos/legacy/cr-cursor-dashboard
+    path: repos/classic/cr-cursor-dashboard
     url: git@github.com:Chrome-River/cr-cursor-dashboard.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/cr-cursor-dashboard.git repos/legacy/cr-cursor-dashboard
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/cr-cursor-dashboard.git repos/classic/cr-cursor-dashboard
   cr-native:
-    path: repos/legacy/cr-native
+    path: repos/classic/cr-native
     url: git@github.com:Chrome-River/cr-native.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/cr-native.git repos/legacy/cr-native
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/cr-native.git repos/classic/cr-native
   cr-native-automation:
-    path: repos/legacy/cr-native-automation
+    path: repos/classic/cr-native-automation
     url: git@github.com:Chrome-River/cr-native-automation.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/cr-native-automation.git repos/legacy/cr-native-automation
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/cr-native-automation.git repos/classic/cr-native-automation
   cr-npm:
-    path: repos/legacy/cr-npm
+    path: repos/classic/cr-npm
     url: git@github.com:Chrome-River/cr-npm.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/cr-npm.git repos/legacy/cr-npm
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/cr-npm.git repos/classic/cr-npm
   cr-snap:
-    path: repos/legacy/cr-snap
+    path: repos/classic/cr-snap
     url: git@github.com:Chrome-River/cr-snap.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/cr-snap.git repos/legacy/cr-snap
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/cr-snap.git repos/classic/cr-snap
   cr-stats:
-    path: repos/legacy/cr-stats
+    path: repos/classic/cr-stats
     url: git@github.com:Chrome-River/cr-stats.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/cr-stats.git repos/legacy/cr-stats
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/cr-stats.git repos/classic/cr-stats
   creditcard-application:
-    path: repos/legacy/creditcard-application
+    path: repos/classic/creditcard-application
     url: git@github.com:Chrome-River/creditcard-application.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/creditcard-application.git repos/legacy/creditcard-application
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/creditcard-application.git repos/classic/creditcard-application
   currency:
-    path: repos/legacy/currency
+    path: repos/classic/currency
     url: git@github.com:Chrome-River/currency.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/currency.git repos/legacy/currency
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/currency.git repos/classic/currency
   currencyapi:
-    path: repos/legacy/currencyapi
+    path: repos/classic/currencyapi
     url: git@github.com:Chrome-River/currencyapi.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/currencyapi.git repos/legacy/currencyapi
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/currencyapi.git repos/classic/currencyapi
   currencyfeed-app:
-    path: repos/legacy/currencyfeed-app
+    path: repos/classic/currencyfeed-app
     url: git@github.com:Chrome-River/currencyfeed-app.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/currencyfeed-app.git repos/legacy/currencyfeed-app
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/currencyfeed-app.git repos/classic/currencyfeed-app
   cursor-automations:
-    path: repos/legacy/cursor-automations
+    path: repos/classic/cursor-automations
     url: git@github.com:Chrome-River/cursor-automations.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/cursor-automations.git repos/legacy/cursor-automations
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/cursor-automations.git repos/classic/cursor-automations
   customer:
-    path: repos/legacy/customer
+    path: repos/classic/customer
     url: git@github.com:Chrome-River/customer.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/customer.git repos/legacy/customer
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/customer.git repos/classic/customer
   customer-move-tool:
-    path: repos/legacy/customer-move-tool
+    path: repos/classic/customer-move-tool
     url: git@github.com:Chrome-River/customer-move-tool.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/customer-move-tool.git repos/legacy/customer-move-tool
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/customer-move-tool.git repos/classic/customer-move-tool
   delete-customer:
-    path: repos/legacy/delete-customer
+    path: repos/classic/delete-customer
     url: git@github.com:Chrome-River/delete-customer.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/delete-customer.git repos/legacy/delete-customer
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/delete-customer.git repos/classic/delete-customer
   delta-posting:
-    path: repos/legacy/delta-posting
+    path: repos/classic/delta-posting
     url: git@github.com:Chrome-River/delta-posting.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/delta-posting.git repos/legacy/delta-posting
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/delta-posting.git repos/classic/delta-posting
   deploybot:
-    path: repos/legacy/deploybot
+    path: repos/classic/deploybot
     url: git@github.com:Chrome-River/deploybot.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/deploybot.git repos/legacy/deploybot
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/deploybot.git repos/classic/deploybot
   devops:
-    path: repos/legacy/devops
+    path: repos/classic/devops
     url: git@github.com:Chrome-River/devops.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/devops.git repos/legacy/devops
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/devops.git repos/classic/devops
   devops-tools:
-    path: repos/legacy/devops-tools
+    path: repos/classic/devops-tools
     url: git@github.com:Chrome-River/devops-tools.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/devops-tools.git repos/legacy/devops-tools
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/devops-tools.git repos/classic/devops-tools
   digital-archiving:
-    path: repos/legacy/digital-archiving
+    path: repos/classic/digital-archiving
     url: git@github.com:Chrome-River/digital-archiving.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/digital-archiving.git repos/legacy/digital-archiving
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/digital-archiving.git repos/classic/digital-archiving
   directpay:
-    path: repos/legacy/directpay
+    path: repos/classic/directpay
     url: git@github.com:Chrome-River/directpay.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/directpay.git repos/legacy/directpay
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/directpay.git repos/classic/directpay
   directpay-ceratops:
-    path: repos/legacy/directpay-ceratops
+    path: repos/classic/directpay-ceratops
     url: git@github.com:Chrome-River/directpay-ceratops.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/directpay-ceratops.git repos/legacy/directpay-ceratops
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/directpay-ceratops.git repos/classic/directpay-ceratops
   disney:
-    path: repos/legacy/disney
+    path: repos/classic/disney
     url: git@github.com:Chrome-River/disney.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/disney.git repos/legacy/disney
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/disney.git repos/classic/disney
   dispatcher:
-    path: repos/legacy/dispatcher
+    path: repos/classic/dispatcher
     url: git@github.com:Chrome-River/dispatcher.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/dispatcher.git repos/legacy/dispatcher
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/dispatcher.git repos/classic/dispatcher
   docker-mercury:
-    path: repos/legacy/docker-mercury
+    path: repos/classic/docker-mercury
     url: git@github.com:Chrome-River/docker-mercury.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/docker-mercury.git repos/legacy/docker-mercury
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/docker-mercury.git repos/classic/docker-mercury
   docker-nginx:
-    path: repos/legacy/docker-nginx
+    path: repos/classic/docker-nginx
     url: git@github.com:Chrome-River/docker-nginx.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/docker-nginx.git repos/legacy/docker-nginx
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/docker-nginx.git repos/classic/docker-nginx
   dw:
-    path: repos/legacy/dw
+    path: repos/classic/dw
     url: git@github.com:Chrome-River/dw.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/dw.git repos/legacy/dw
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/dw.git repos/classic/dw
   e-invoice:
-    path: repos/legacy/e-invoice
+    path: repos/classic/e-invoice
     url: git@github.com:Chrome-River/e-invoice.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/e-invoice.git repos/legacy/e-invoice
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/e-invoice.git repos/classic/e-invoice
   elastalertrules:
-    path: repos/legacy/elastalertrules
+    path: repos/classic/elastalertrules
     url: git@github.com:Chrome-River/elastalertrules.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/elastalertrules.git repos/legacy/elastalertrules
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/elastalertrules.git repos/classic/elastalertrules
   emailer:
-    path: repos/legacy/emailer
+    path: repos/classic/emailer
     url: git@github.com:Chrome-River/emailer.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/emailer.git repos/legacy/emailer
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/emailer.git repos/classic/emailer
   emburse-analytics-tasks:
-    path: repos/legacy/emburse-analytics-tasks
+    path: repos/classic/emburse-analytics-tasks
     url: git@github.com:Chrome-River/emburse-analytics-tasks.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/emburse-analytics-tasks.git repos/legacy/emburse-analytics-tasks
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/emburse-analytics-tasks.git repos/classic/emburse-analytics-tasks
   emburse-looker-ab:
-    path: repos/legacy/emburse-looker-ab
+    path: repos/classic/emburse-looker-ab
     url: git@github.com:Chrome-River/emburse-looker-ab.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/emburse-looker-ab.git repos/legacy/emburse-looker-ab
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/emburse-looker-ab.git repos/classic/emburse-looker-ab
   emburse-looker-ap:
-    path: repos/legacy/emburse-looker-ap
+    path: repos/classic/emburse-looker-ap
     url: git@github.com:Chrome-River/emburse-looker-ap.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/emburse-looker-ap.git repos/legacy/emburse-looker-ap
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/emburse-looker-ap.git repos/classic/emburse-looker-ap
   emburse-looker-ce:
-    path: repos/legacy/emburse-looker-ce
+    path: repos/classic/emburse-looker-ce
     url: git@github.com:Chrome-River/emburse-looker-ce.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/emburse-looker-ce.git repos/legacy/emburse-looker-ce
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/emburse-looker-ce.git repos/classic/emburse-looker-ce
   emburse-looker-cr:
-    path: repos/legacy/emburse-looker-cr
+    path: repos/classic/emburse-looker-cr
     url: git@github.com:Chrome-River/emburse-looker-cr.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/emburse-looker-cr.git repos/legacy/emburse-looker-cr
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/emburse-looker-cr.git repos/classic/emburse-looker-cr
   emburse-looker-em:
-    path: repos/legacy/emburse-looker-em
+    path: repos/classic/emburse-looker-em
     url: git@github.com:Chrome-River/emburse-looker-em.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/emburse-looker-em.git repos/legacy/emburse-looker-em
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/emburse-looker-em.git repos/classic/emburse-looker-em
   emburse-looker-int:
-    path: repos/legacy/emburse-looker-int
+    path: repos/classic/emburse-looker-int
     url: git@github.com:Chrome-River/emburse-looker-int.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/emburse-looker-int.git repos/legacy/emburse-looker-int
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/emburse-looker-int.git repos/classic/emburse-looker-int
   enterprise-gradle-plugins:
-    path: repos/legacy/enterprise-gradle-plugins
+    path: repos/classic/enterprise-gradle-plugins
     url: git@github.com:Chrome-River/enterprise-gradle-plugins.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/enterprise-gradle-plugins.git repos/legacy/enterprise-gradle-plugins
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/enterprise-gradle-plugins.git repos/classic/enterprise-gradle-plugins
   enterprise-requirements:
-    path: repos/legacy/enterprise-requirements
+    path: repos/classic/enterprise-requirements
     url: git@github.com:Chrome-River/enterprise-requirements.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/enterprise-requirements.git repos/legacy/enterprise-requirements
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/enterprise-requirements.git repos/classic/enterprise-requirements
   enterprise-web:
-    path: repos/new/enterprise-web
+    path: repos/reimagine/enterprise-web
     url: git@github.com:Chrome-River/enterprise-web.git
-    tags: [new]
+    tags: [reimagine]
   enterprise-web-aggregator:
-    path: repos/new/enterprise-web-aggregator
+    path: repos/reimagine/enterprise-web-aggregator
     url: git@github.com:Chrome-River/enterprise-web-aggregator.git
-    tags: [new]
+    tags: [reimagine]
   entity:
-    path: repos/legacy/entity
+    path: repos/classic/entity
     url: git@github.com:Chrome-River/entity.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/entity.git repos/legacy/entity
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/entity.git repos/classic/entity
   entityapi:
-    path: repos/legacy/entityapi
+    path: repos/classic/entityapi
     url: git@github.com:Chrome-River/entityapi.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/entityapi.git repos/legacy/entityapi
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/entityapi.git repos/classic/entityapi
   envoy-log-analysis:
-    path: repos/legacy/envoy-log-analysis
+    path: repos/classic/envoy-log-analysis
     url: git@github.com:Chrome-River/envoy-log-analysis.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/envoy-log-analysis.git repos/legacy/envoy-log-analysis
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/envoy-log-analysis.git repos/classic/envoy-log-analysis
   es-indexer:
-    path: repos/legacy/es-indexer
+    path: repos/classic/es-indexer
     url: git@github.com:Chrome-River/es-indexer.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/es-indexer.git repos/legacy/es-indexer
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/es-indexer.git repos/classic/es-indexer
   event:
-    path: repos/legacy/event
+    path: repos/classic/event
     url: git@github.com:Chrome-River/event.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/event.git repos/legacy/event
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/event.git repos/classic/event
   eventappng:
-    path: repos/legacy/eventappng
+    path: repos/classic/eventappng
     url: git@github.com:Chrome-River/eventappng.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/eventappng.git repos/legacy/eventappng
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/eventappng.git repos/classic/eventappng
   exp-sto-aggregator:
-    path: repos/legacy/exp-sto-aggregator
+    path: repos/classic/exp-sto-aggregator
     url: git@github.com:Chrome-River/exp-sto-aggregator.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/exp-sto-aggregator.git repos/legacy/exp-sto-aggregator
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/exp-sto-aggregator.git repos/classic/exp-sto-aggregator
   exp-sto-expense:
-    path: repos/legacy/exp-sto-expense
+    path: repos/classic/exp-sto-expense
     url: git@github.com:Chrome-River/exp-sto-expense.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/exp-sto-expense.git repos/legacy/exp-sto-expense
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/exp-sto-expense.git repos/classic/exp-sto-expense
   expense:
-    path: repos/legacy/expense
+    path: repos/classic/expense
     url: git@github.com:Chrome-River/expense.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense.git repos/legacy/expense
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense.git repos/classic/expense
   expense-app:
-    path: repos/legacy/expense-app
+    path: repos/classic/expense-app
     url: git@github.com:Chrome-River/expense-app.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-app.git repos/legacy/expense-app
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-app.git repos/classic/expense-app
   expense-automation:
-    path: repos/legacy/expense-automation
+    path: repos/classic/expense-automation
     url: git@github.com:Chrome-River/expense-automation.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-automation.git repos/legacy/expense-automation
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-automation.git repos/classic/expense-automation
   expense-automation-pw:
-    path: repos/legacy/expense-automation-pw
+    path: repos/classic/expense-automation-pw
     url: git@github.com:Chrome-River/expense-automation-pw.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-automation-pw.git repos/legacy/expense-automation-pw
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-automation-pw.git repos/classic/expense-automation-pw
   expense-create-entity-handler-lambda:
-    path: repos/legacy/expense-create-entity-handler-lambda
+    path: repos/classic/expense-create-entity-handler-lambda
     url: git@github.com:Chrome-River/expense-create-entity-handler-lambda.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-create-entity-handler-lambda.git repos/legacy/expense-create-entity-handler-lambda
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-create-entity-handler-lambda.git repos/classic/expense-create-entity-handler-lambda
   expense-creation:
-    path: repos/legacy/expense-creation
+    path: repos/classic/expense-creation
     url: git@github.com:Chrome-River/expense-creation.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-creation.git repos/legacy/expense-creation
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-creation.git repos/classic/expense-creation
   expense-data-archive-lambda:
-    path: repos/legacy/expense-data-archive-lambda
+    path: repos/classic/expense-data-archive-lambda
     url: git@github.com:Chrome-River/expense-data-archive-lambda.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-data-archive-lambda.git repos/legacy/expense-data-archive-lambda
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-data-archive-lambda.git repos/classic/expense-data-archive-lambda
   expense-export-app:
-    path: repos/legacy/expense-export-app
+    path: repos/classic/expense-export-app
     url: git@github.com:Chrome-River/expense-export-app.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-export-app.git repos/legacy/expense-export-app
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-export-app.git repos/classic/expense-export-app
   expense-image-api:
-    path: repos/legacy/expense-image-api
+    path: repos/classic/expense-image-api
     url: git@github.com:Chrome-River/expense-image-api.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-image-api.git repos/legacy/expense-image-api
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-image-api.git repos/classic/expense-image-api
   expense-ocrcompletionhandler:
-    path: repos/legacy/expense-ocrcompletionhandler
+    path: repos/classic/expense-ocrcompletionhandler
     url: git@github.com:Chrome-River/expense-ocrcompletionhandler.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-ocrcompletionhandler.git repos/legacy/expense-ocrcompletionhandler
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-ocrcompletionhandler.git repos/classic/expense-ocrcompletionhandler
   expense-ocrtimeouthandler:
-    path: repos/legacy/expense-ocrtimeouthandler
+    path: repos/classic/expense-ocrtimeouthandler
     url: git@github.com:Chrome-River/expense-ocrtimeouthandler.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-ocrtimeouthandler.git repos/legacy/expense-ocrtimeouthandler
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-ocrtimeouthandler.git repos/classic/expense-ocrtimeouthandler
   expense-routing-app:
-    path: repos/legacy/expense-routing-app
+    path: repos/classic/expense-routing-app
     url: git@github.com:Chrome-River/expense-routing-app.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-routing-app.git repos/legacy/expense-routing-app
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expense-routing-app.git repos/classic/expense-routing-app
   expenseapi:
-    path: repos/legacy/expenseapi
+    path: repos/classic/expenseapi
     url: git@github.com:Chrome-River/expenseapi.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expenseapi.git repos/legacy/expenseapi
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expenseapi.git repos/classic/expenseapi
   expenseapi-cache-open-reports-lambda:
-    path: repos/legacy/expenseapi-cache-open-reports-lambda
+    path: repos/classic/expenseapi-cache-open-reports-lambda
     url: git@github.com:Chrome-River/expenseapi-cache-open-reports-lambda.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expenseapi-cache-open-reports-lambda.git repos/legacy/expenseapi-cache-open-reports-lambda
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expenseapi-cache-open-reports-lambda.git repos/classic/expenseapi-cache-open-reports-lambda
   expenseapi-open-reports-lambda:
-    path: repos/legacy/expenseapi-open-reports-lambda
+    path: repos/classic/expenseapi-open-reports-lambda
     url: git@github.com:Chrome-River/expenseapi-open-reports-lambda.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expenseapi-open-reports-lambda.git repos/legacy/expenseapi-open-reports-lambda
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expenseapi-open-reports-lambda.git repos/classic/expenseapi-open-reports-lambda
   expensebot:
-    path: repos/legacy/expensebot
+    path: repos/classic/expensebot
     url: git@github.com:Chrome-River/expensebot.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expensebot.git repos/legacy/expensebot
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/expensebot.git repos/classic/expensebot
   feed:
-    path: repos/legacy/feed
+    path: repos/classic/feed
     url: git@github.com:Chrome-River/feed.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/feed.git repos/legacy/feed
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/feed.git repos/classic/feed
   feed-app:
-    path: repos/legacy/feed-app
+    path: repos/classic/feed-app
     url: git@github.com:Chrome-River/feed-app.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/feed-app.git repos/legacy/feed-app
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/feed-app.git repos/classic/feed-app
   flag-deprecation:
-    path: repos/legacy/flag-deprecation
+    path: repos/classic/flag-deprecation
     url: git@github.com:Chrome-River/flag-deprecation.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/flag-deprecation.git repos/legacy/flag-deprecation
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/flag-deprecation.git repos/classic/flag-deprecation
   flare:
-    path: repos/legacy/flare
+    path: repos/classic/flare
     url: git@github.com:Chrome-River/flare.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/flare.git repos/legacy/flare
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/flare.git repos/classic/flare
   foliofeed-app:
-    path: repos/legacy/foliofeed-app
+    path: repos/classic/foliofeed-app
     url: git@github.com:Chrome-River/foliofeed-app.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/foliofeed-app.git repos/legacy/foliofeed-app
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/foliofeed-app.git repos/classic/foliofeed-app
   freemarkertemplategen:
-    path: repos/legacy/freemarkertemplategen
+    path: repos/classic/freemarkertemplategen
     url: git@github.com:Chrome-River/FreemarkerTemplateGen.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/FreemarkerTemplateGen.git repos/legacy/freemarkertemplategen
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/FreemarkerTemplateGen.git repos/classic/freemarkertemplategen
   ftp-feeder:
-    path: repos/legacy/ftp-feeder
+    path: repos/classic/ftp-feeder
     url: git@github.com:Chrome-River/ftp-feeder.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/ftp-feeder.git repos/legacy/ftp-feeder
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/ftp-feeder.git repos/classic/ftp-feeder
   geo:
-    path: repos/legacy/geo
+    path: repos/classic/geo
     url: git@github.com:Chrome-River/geo.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/geo.git repos/legacy/geo
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/geo.git repos/classic/geo
   hades:
-    path: repos/legacy/hades
+    path: repos/classic/hades
     url: git@github.com:Chrome-River/hades.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/hades.git repos/legacy/hades
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/hades.git repos/classic/hades
   hamster:
-    path: repos/legacy/hamster
+    path: repos/classic/hamster
     url: git@github.com:Chrome-River/hamster.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/hamster.git repos/legacy/hamster
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/hamster.git repos/classic/hamster
   imaging:
-    path: repos/legacy/imaging
+    path: repos/classic/imaging
     url: git@github.com:Chrome-River/imaging.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/imaging.git repos/legacy/imaging
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/imaging.git repos/classic/imaging
   inquiry:
-    path: repos/legacy/inquiry
+    path: repos/classic/inquiry
     url: git@github.com:Chrome-River/inquiry.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/inquiry.git repos/legacy/inquiry
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/inquiry.git repos/classic/inquiry
   interviews:
-    path: repos/legacy/interviews
+    path: repos/classic/interviews
     url: git@github.com:Chrome-River/Interviews.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/Interviews.git repos/legacy/interviews
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/Interviews.git repos/classic/interviews
   invoice:
-    path: repos/legacy/invoice
+    path: repos/classic/invoice
     url: git@github.com:Chrome-River/invoice.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/invoice.git repos/legacy/invoice
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/invoice.git repos/classic/invoice
   invoice-agent-plugin:
-    path: repos/legacy/invoice-agent-plugin
+    path: repos/classic/invoice-agent-plugin
     url: git@github.com:Chrome-River/invoice-agent-plugin.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/invoice-agent-plugin.git repos/legacy/invoice-agent-plugin
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/invoice-agent-plugin.git repos/classic/invoice-agent-plugin
   invoice-ai-benchmark:
-    path: repos/legacy/invoice-ai-benchmark
+    path: repos/classic/invoice-ai-benchmark
     url: git@github.com:Chrome-River/invoice-ai-benchmark.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/invoice-ai-benchmark.git repos/legacy/invoice-ai-benchmark
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/invoice-ai-benchmark.git repos/classic/invoice-ai-benchmark
   invoice-api:
-    path: repos/legacy/invoice-api
+    path: repos/classic/invoice-api
     url: git@github.com:Chrome-River/invoice-api.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/invoice-api.git repos/legacy/invoice-api
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/invoice-api.git repos/classic/invoice-api
   invoice-app:
-    path: repos/legacy/invoice-app
+    path: repos/classic/invoice-app
     url: git@github.com:Chrome-River/invoice-app.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/invoice-app.git repos/legacy/invoice-app
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/invoice-app.git repos/classic/invoice-app
   invoice-automation:
-    path: repos/legacy/invoice-automation
+    path: repos/classic/invoice-automation
     url: git@github.com:Chrome-River/invoice-automation.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/invoice-automation.git repos/legacy/invoice-automation
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/invoice-automation.git repos/classic/invoice-automation
   invoice-batch:
-    path: repos/legacy/invoice-batch
+    path: repos/classic/invoice-batch
     url: git@github.com:Chrome-River/invoice-batch.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/invoice-batch.git repos/legacy/invoice-batch
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/invoice-batch.git repos/classic/invoice-batch
   invoice-bruno-workspace:
-    path: repos/legacy/invoice-bruno-workspace
+    path: repos/classic/invoice-bruno-workspace
     url: git@github.com:Chrome-River/invoice-bruno-workspace.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/invoice-bruno-workspace.git repos/legacy/invoice-bruno-workspace
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/invoice-bruno-workspace.git repos/classic/invoice-bruno-workspace
   invoice-dashboard:
-    path: repos/legacy/invoice-dashboard
+    path: repos/classic/invoice-dashboard
     url: git@github.com:Chrome-River/invoice-dashboard.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/invoice-dashboard.git repos/legacy/invoice-dashboard
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/invoice-dashboard.git repos/classic/invoice-dashboard
   invoice-image:
-    path: repos/legacy/invoice-image
+    path: repos/classic/invoice-image
     url: git@github.com:Chrome-River/invoice-image.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/invoice-image.git repos/legacy/invoice-image
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/invoice-image.git repos/classic/invoice-image
   janus:
-    path: repos/legacy/janus
+    path: repos/classic/janus
     url: git@github.com:Chrome-River/janus.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/janus.git repos/legacy/janus
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/janus.git repos/classic/janus
   jh-playground:
-    path: repos/legacy/jh-playground
+    path: repos/classic/jh-playground
     url: git@github.com:Chrome-River/jh-playground.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/jh-playground.git repos/legacy/jh-playground
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/jh-playground.git repos/classic/jh-playground
   jira-dashboard:
-    path: repos/legacy/jira-dashboard
+    path: repos/classic/jira-dashboard
     url: git@github.com:Chrome-River/jira-dashboard.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/jira-dashboard.git repos/legacy/jira-dashboard
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/jira-dashboard.git repos/classic/jira-dashboard
   job-configuration-lambda:
-    path: repos/legacy/job-configuration-lambda
+    path: repos/classic/job-configuration-lambda
     url: git@github.com:Chrome-River/job-configuration-lambda.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/job-configuration-lambda.git repos/legacy/job-configuration-lambda
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/job-configuration-lambda.git repos/classic/job-configuration-lambda
   keys:
-    path: repos/legacy/keys
+    path: repos/classic/keys
     url: git@github.com:Chrome-River/keys.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/keys.git repos/legacy/keys
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/keys.git repos/classic/keys
   kraken:
-    path: repos/legacy/kraken
+    path: repos/classic/kraken
     url: git@github.com:Chrome-River/kraken.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/kraken.git repos/legacy/kraken
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/kraken.git repos/classic/kraken
   kraken-lambda-event-transformer:
-    path: repos/legacy/kraken-lambda-event-transformer
+    path: repos/classic/kraken-lambda-event-transformer
     url: git@github.com:Chrome-River/kraken-lambda-event-transformer.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/kraken-lambda-event-transformer.git repos/legacy/kraken-lambda-event-transformer
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/kraken-lambda-event-transformer.git repos/classic/kraken-lambda-event-transformer
   kratos:
-    path: repos/legacy/kratos
+    path: repos/classic/kratos
     url: git@github.com:Chrome-River/kratos.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/kratos.git repos/legacy/kratos
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/kratos.git repos/classic/kratos
   kratos2:
-    path: repos/legacy/kratos2
+    path: repos/classic/kratos2
     url: git@github.com:Chrome-River/kratos2.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/kratos2.git repos/legacy/kratos2
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/kratos2.git repos/classic/kratos2
   krishnabot:
-    path: repos/legacy/krishnabot
+    path: repos/classic/krishnabot
     url: git@github.com:Chrome-River/krishnabot.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/krishnabot.git repos/legacy/krishnabot
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/krishnabot.git repos/classic/krishnabot
   kubotan-jenkins-libraries:
-    path: repos/legacy/kubotan-jenkins-libraries
+    path: repos/classic/kubotan-jenkins-libraries
     url: git@github.com:Chrome-River/kubotan-jenkins-libraries.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/kubotan-jenkins-libraries.git repos/legacy/kubotan-jenkins-libraries
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/kubotan-jenkins-libraries.git repos/classic/kubotan-jenkins-libraries
   labs-automation:
-    path: repos/legacy/labs-automation
+    path: repos/classic/labs-automation
     url: git@github.com:Chrome-River/labs-automation.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/labs-automation.git repos/legacy/labs-automation
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/labs-automation.git repos/classic/labs-automation
   lambda-aged-data-deletion:
-    path: repos/legacy/lambda-aged-data-deletion
+    path: repos/classic/lambda-aged-data-deletion
     url: git@github.com:Chrome-River/lambda-aged-data-deletion.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/lambda-aged-data-deletion.git repos/legacy/lambda-aged-data-deletion
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/lambda-aged-data-deletion.git repos/classic/lambda-aged-data-deletion
   lambda-gha:
-    path: repos/legacy/lambda-gha
+    path: repos/classic/lambda-gha
     url: git@github.com:Chrome-River/lambda-gha.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/lambda-gha.git repos/legacy/lambda-gha
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/lambda-gha.git repos/classic/lambda-gha
   lambda-version-dashboard_c4-ops:
-    path: repos/legacy/lambda-version-dashboard_c4-ops
+    path: repos/classic/lambda-version-dashboard_c4-ops
     url: git@github.com:Chrome-River/lambda-version-dashboard_c4-ops.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/lambda-version-dashboard_c4-ops.git repos/legacy/lambda-version-dashboard_c4-ops
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/lambda-version-dashboard_c4-ops.git repos/classic/lambda-version-dashboard_c4-ops
   language:
-    path: repos/legacy/language
+    path: repos/classic/language
     url: git@github.com:Chrome-River/language.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/language.git repos/legacy/language
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/language.git repos/classic/language
   legacy-rule:
-    path: repos/legacy/legacy-rule
+    path: repos/classic/legacy-rule
     url: git@github.com:Chrome-River/legacy-rule.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/legacy-rule.git repos/legacy/legacy-rule
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/legacy-rule.git repos/classic/legacy-rule
   medusa:
-    path: repos/legacy/medusa
+    path: repos/classic/medusa
     url: git@github.com:Chrome-River/medusa.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/medusa.git repos/legacy/medusa
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/medusa.git repos/classic/medusa
   mercury:
-    path: repos/legacy/mercury
+    path: repos/classic/mercury
     url: git@github.com:Chrome-River/mercury.git
-    tags: [legacy, core]
+    tags: [classic, core]
     single_branch: true
-    clone: git clone --single-branch git@github.com:Chrome-River/mercury.git repos/legacy/mercury
+    clone: git clone --single-branch git@github.com:Chrome-River/mercury.git repos/classic/mercury
   mercury-creditcard:
-    path: repos/legacy/mercury-creditcard
+    path: repos/classic/mercury-creditcard
     url: git@github.com:Chrome-River/mercury-creditcard.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/mercury-creditcard.git repos/legacy/mercury-creditcard
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/mercury-creditcard.git repos/classic/mercury-creditcard
   mercury-invoice:
-    path: repos/legacy/mercury-invoice
+    path: repos/classic/mercury-invoice
     url: git@github.com:Chrome-River/mercury-invoice.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/mercury-invoice.git repos/legacy/mercury-invoice
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/mercury-invoice.git repos/classic/mercury-invoice
   mercury-languages:
-    path: repos/legacy/mercury-languages
+    path: repos/classic/mercury-languages
     url: git@github.com:Chrome-River/mercury-languages.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/mercury-languages.git repos/legacy/mercury-languages
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/mercury-languages.git repos/classic/mercury-languages
   mercury-messages:
-    path: repos/legacy/mercury-messages
+    path: repos/classic/mercury-messages
     url: git@github.com:Chrome-River/mercury-messages.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/mercury-messages.git repos/legacy/mercury-messages
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/mercury-messages.git repos/classic/mercury-messages
   message:
-    path: repos/legacy/message
+    path: repos/classic/message
     url: git@github.com:Chrome-River/message.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/message.git repos/legacy/message
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/message.git repos/classic/message
   metis-app:
-    path: repos/legacy/metis-app
+    path: repos/classic/metis-app
     url: git@github.com:Chrome-River/metis-app.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/metis-app.git repos/legacy/metis-app
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/metis-app.git repos/classic/metis-app
   metis-codepipeline:
-    path: repos/legacy/metis-codepipeline
+    path: repos/classic/metis-codepipeline
     url: git@github.com:Chrome-River/metis-codepipeline.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/metis-codepipeline.git repos/legacy/metis-codepipeline
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/metis-codepipeline.git repos/classic/metis-codepipeline
   metis-common:
-    path: repos/legacy/metis-common
+    path: repos/classic/metis-common
     url: git@github.com:Chrome-River/metis-common.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/metis-common.git repos/legacy/metis-common
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/metis-common.git repos/classic/metis-common
   metis-lambda:
-    path: repos/legacy/metis-lambda
+    path: repos/classic/metis-lambda
     url: git@github.com:Chrome-River/metis-lambda.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/metis-lambda.git repos/legacy/metis-lambda
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/metis-lambda.git repos/classic/metis-lambda
   metis-microservice:
-    path: repos/legacy/metis-microservice
+    path: repos/classic/metis-microservice
     url: git@github.com:Chrome-River/metis-microservice.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/metis-microservice.git repos/legacy/metis-microservice
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/metis-microservice.git repos/classic/metis-microservice
   metis-queue:
-    path: repos/legacy/metis-queue
+    path: repos/classic/metis-queue
     url: git@github.com:Chrome-River/metis-queue.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/metis-queue.git repos/legacy/metis-queue
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/metis-queue.git repos/classic/metis-queue
   mongo-proxy:
-    path: repos/legacy/mongo-proxy
+    path: repos/classic/mongo-proxy
     url: git@github.com:Chrome-River/mongo-proxy.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/mongo-proxy.git repos/legacy/mongo-proxy
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/mongo-proxy.git repos/classic/mongo-proxy
   msg2eml:
-    path: repos/legacy/msg2eml
+    path: repos/classic/msg2eml
     url: git@github.com:Chrome-River/msg2eml.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/msg2eml.git repos/legacy/msg2eml
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/msg2eml.git repos/classic/msg2eml
   mule:
-    path: repos/legacy/mule
+    path: repos/classic/mule
     url: git@github.com:Chrome-River/mule.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/mule.git repos/legacy/mule
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/mule.git repos/classic/mule
   mule-exit-fastapi-eks-poc:
-    path: repos/legacy/mule-exit-fastapi-eks-poc
+    path: repos/classic/mule-exit-fastapi-eks-poc
     url: git@github.com:Chrome-River/mule-exit-fastapi-eks-poc.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/mule-exit-fastapi-eks-poc.git repos/legacy/mule-exit-fastapi-eks-poc
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/mule-exit-fastapi-eks-poc.git repos/classic/mule-exit-fastapi-eks-poc
   mule-exit-python-poc:
-    path: repos/legacy/mule-exit-python-poc
+    path: repos/classic/mule-exit-python-poc
     url: git@github.com:Chrome-River/mule-exit-python-poc.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/mule-exit-python-poc.git repos/legacy/mule-exit-python-poc
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/mule-exit-python-poc.git repos/classic/mule-exit-python-poc
   navigator:
-    path: repos/legacy/navigator
+    path: repos/classic/navigator
     url: git@github.com:Chrome-River/navigator.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/navigator.git repos/legacy/navigator
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/navigator.git repos/classic/navigator
   notification-helper:
-    path: repos/legacy/notification-helper
+    path: repos/classic/notification-helper
     url: git@github.com:Chrome-River/notification-helper.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/notification-helper.git repos/legacy/notification-helper
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/notification-helper.git repos/classic/notification-helper
   notification-service:
-    path: repos/legacy/notification-service
+    path: repos/classic/notification-service
     url: git@github.com:Chrome-River/notification-service.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/notification-service.git repos/legacy/notification-service
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/notification-service.git repos/classic/notification-service
   notification-slack-oauth:
-    path: repos/legacy/notification-slack-oauth
+    path: repos/classic/notification-slack-oauth
     url: git@github.com:Chrome-River/notification-slack-oauth.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/notification-slack-oauth.git repos/legacy/notification-slack-oauth
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/notification-slack-oauth.git repos/classic/notification-slack-oauth
   ocr:
-    path: repos/legacy/ocr
+    path: repos/classic/ocr
     url: git@github.com:Chrome-River/ocr.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/ocr.git repos/legacy/ocr
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/ocr.git repos/classic/ocr
   operations_matrix:
-    path: repos/legacy/operations_matrix
+    path: repos/classic/operations_matrix
     url: git@github.com:Chrome-River/operations_matrix.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/operations_matrix.git repos/legacy/operations_matrix
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/operations_matrix.git repos/classic/operations_matrix
   ops-and-box:
-    path: repos/legacy/ops-and-box
+    path: repos/classic/ops-and-box
     url: git@github.com:Chrome-River/ops-and-box.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/ops-and-box.git repos/legacy/ops-and-box
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/ops-and-box.git repos/classic/ops-and-box
   orchestration-runner:
-    path: repos/legacy/orchestration-runner
+    path: repos/classic/orchestration-runner
     url: git@github.com:Chrome-River/orchestration-runner.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/orchestration-runner.git repos/legacy/orchestration-runner
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/orchestration-runner.git repos/classic/orchestration-runner
   orchestration-ui:
-    path: repos/legacy/orchestration-ui
+    path: repos/classic/orchestration-ui
     url: git@github.com:Chrome-River/orchestration-ui.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/orchestration-ui.git repos/legacy/orchestration-ui
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/orchestration-ui.git repos/classic/orchestration-ui
   orion:
-    path: repos/legacy/orion
+    path: repos/classic/orion
     url: git@github.com:Chrome-River/orion.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/orion.git repos/legacy/orion
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/orion.git repos/classic/orion
   partner-publisher:
-    path: repos/legacy/partner-publisher
+    path: repos/classic/partner-publisher
     url: git@github.com:Chrome-River/partner-publisher.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/partner-publisher.git repos/legacy/partner-publisher
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/partner-publisher.git repos/classic/partner-publisher
   password-expiration:
-    path: repos/legacy/password-expiration
+    path: repos/classic/password-expiration
     url: git@github.com:Chrome-River/password-expiration.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/password-expiration.git repos/legacy/password-expiration
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/password-expiration.git repos/classic/password-expiration
   password-expiration-emailer:
-    path: repos/legacy/password-expiration-emailer
+    path: repos/classic/password-expiration-emailer
     url: git@github.com:Chrome-River/password-expiration-emailer.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/password-expiration-emailer.git repos/legacy/password-expiration-emailer
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/password-expiration-emailer.git repos/classic/password-expiration-emailer
   paymentaccountfeed-app:
-    path: repos/legacy/paymentaccountfeed-app
+    path: repos/classic/paymentaccountfeed-app
     url: git@github.com:Chrome-River/paymentaccountfeed-app.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/paymentaccountfeed-app.git repos/legacy/paymentaccountfeed-app
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/paymentaccountfeed-app.git repos/classic/paymentaccountfeed-app
   pegasus:
-    path: repos/legacy/pegasus
+    path: repos/classic/pegasus
     url: git@github.com:Chrome-River/pegasus.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/pegasus.git repos/legacy/pegasus
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/pegasus.git repos/classic/pegasus
   perdiem:
-    path: repos/legacy/perdiem
+    path: repos/classic/perdiem
     url: git@github.com:Chrome-River/perdiem.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/perdiem.git repos/legacy/perdiem
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/perdiem.git repos/classic/perdiem
   perdiem-approval-lambda:
-    path: repos/legacy/perdiem-approval-lambda
+    path: repos/classic/perdiem-approval-lambda
     url: git@github.com:Chrome-River/perdiem-approval-lambda.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/perdiem-approval-lambda.git repos/legacy/perdiem-approval-lambda
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/perdiem-approval-lambda.git repos/classic/perdiem-approval-lambda
   perdiem-bff:
-    path: repos/legacy/perdiem-bff
+    path: repos/classic/perdiem-bff
     url: git@github.com:Chrome-River/perdiem-bff.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/perdiem-bff.git repos/legacy/perdiem-bff
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/perdiem-bff.git repos/classic/perdiem-bff
   perdiem-extraction:
-    path: repos/legacy/perdiem-extraction
+    path: repos/classic/perdiem-extraction
     url: git@github.com:Chrome-River/perdiem-extraction.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/perdiem-extraction.git repos/legacy/perdiem-extraction
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/perdiem-extraction.git repos/classic/perdiem-extraction
   perdiem-rate-import-common:
-    path: repos/legacy/perdiem-rate-import-common
+    path: repos/classic/perdiem-rate-import-common
     url: git@github.com:Chrome-River/perdiem-rate-import-common.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/perdiem-rate-import-common.git repos/legacy/perdiem-rate-import-common
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/perdiem-rate-import-common.git repos/classic/perdiem-rate-import-common
   perdiem-rate-import-lambdas:
-    path: repos/legacy/perdiem-rate-import-lambdas
+    path: repos/classic/perdiem-rate-import-lambdas
     url: git@github.com:Chrome-River/perdiem-rate-import-lambdas.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/perdiem-rate-import-lambdas.git repos/legacy/perdiem-rate-import-lambdas
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/perdiem-rate-import-lambdas.git repos/classic/perdiem-rate-import-lambdas
   perdiem-tf:
-    path: repos/legacy/perdiem-tf
+    path: repos/classic/perdiem-tf
     url: git@github.com:Chrome-River/perdiem-tf.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/perdiem-tf.git repos/legacy/perdiem-tf
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/perdiem-tf.git repos/classic/perdiem-tf
   perdiem-transformation:
-    path: repos/legacy/perdiem-transformation
+    path: repos/classic/perdiem-transformation
     url: git@github.com:Chrome-River/perdiem-transformation.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/perdiem-transformation.git repos/legacy/perdiem-transformation
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/perdiem-transformation.git repos/classic/perdiem-transformation
   perdiem-ui:
-    path: repos/legacy/perdiem-ui
+    path: repos/classic/perdiem-ui
     url: git@github.com:Chrome-River/perdiem-ui.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/perdiem-ui.git repos/legacy/perdiem-ui
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/perdiem-ui.git repos/classic/perdiem-ui
   person:
-    path: repos/legacy/person
+    path: repos/classic/person
     url: git@github.com:Chrome-River/person.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/person.git repos/legacy/person
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/person.git repos/classic/person
   platinum:
-    path: repos/legacy/platinum
+    path: repos/classic/platinum
     url: git@github.com:Chrome-River/platinum.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/platinum.git repos/legacy/platinum
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/platinum.git repos/classic/platinum
   plutonium:
-    path: repos/legacy/plutonium
+    path: repos/classic/plutonium
     url: git@github.com:Chrome-River/Plutonium.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/Plutonium.git repos/legacy/plutonium
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/Plutonium.git repos/classic/plutonium
   po:
-    path: repos/legacy/po
+    path: repos/classic/po
     url: git@github.com:Chrome-River/po.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/po.git repos/legacy/po
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/po.git repos/classic/po
   po-api:
-    path: repos/legacy/po-api
+    path: repos/classic/po-api
     url: git@github.com:Chrome-River/po-api.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/po-api.git repos/legacy/po-api
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/po-api.git repos/classic/po-api
   po-app:
-    path: repos/legacy/po-app
+    path: repos/classic/po-app
     url: git@github.com:Chrome-River/po-app.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/po-app.git repos/legacy/po-app
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/po-app.git repos/classic/po-app
   preapproval:
-    path: repos/legacy/preapproval
+    path: repos/classic/preapproval
     url: git@github.com:Chrome-River/preapproval.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/preapproval.git repos/legacy/preapproval
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/preapproval.git repos/classic/preapproval
   preapprovalapi:
-    path: repos/legacy/preapprovalapi
+    path: repos/classic/preapprovalapi
     url: git@github.com:Chrome-River/preapprovalapi.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/preapprovalapi.git repos/legacy/preapprovalapi
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/preapprovalapi.git repos/classic/preapprovalapi
   prism:
-    path: repos/legacy/prism
+    path: repos/classic/prism
     url: git@github.com:Chrome-River/prism.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/prism.git repos/legacy/prism
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/prism.git repos/classic/prism
   props:
-    path: repos/legacy/props
+    path: repos/classic/props
     url: git@github.com:Chrome-River/props.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/props.git repos/legacy/props
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/props.git repos/classic/props
   pt-automation:
-    path: repos/legacy/pt-automation
+    path: repos/classic/pt-automation
     url: git@github.com:Chrome-River/pt-automation.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/pt-automation.git repos/legacy/pt-automation
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/pt-automation.git repos/classic/pt-automation
   push-notification:
-    path: repos/legacy/push-notification
+    path: repos/classic/push-notification
     url: git@github.com:Chrome-River/push-notification.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/push-notification.git repos/legacy/push-notification
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/push-notification.git repos/classic/push-notification
   qa-automation:
-    path: repos/new/qa-automation
+    path: repos/reimagine/qa-automation
     url: git@github.com:Chrome-River/qa-automation.git
-    tags: [new]
+    tags: [reimagine]
   qa-enterprise:
-    path: repos/new/qa-enterprise
+    path: repos/reimagine/qa-enterprise
     url: git@github.com:Chrome-River/qa-enterprise.git
-    tags: [new]
+    tags: [reimagine]
   queue-client:
-    path: repos/legacy/queue-client
+    path: repos/classic/queue-client
     url: git@github.com:Chrome-River/queue-client.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/queue-client.git repos/legacy/queue-client
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/queue-client.git repos/classic/queue-client
   rate:
-    path: repos/legacy/rate
+    path: repos/classic/rate
     url: git@github.com:Chrome-River/rate.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/rate.git repos/legacy/rate
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/rate.git repos/classic/rate
   receipt-translate:
-    path: repos/legacy/receipt-translate
+    path: repos/classic/receipt-translate
     url: git@github.com:Chrome-River/receipt-translate.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/receipt-translate.git repos/legacy/receipt-translate
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/receipt-translate.git repos/classic/receipt-translate
   receipts:
-    path: repos/legacy/receipts
+    path: repos/classic/receipts
     url: git@github.com:Chrome-River/receipts.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/receipts.git repos/legacy/receipts
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/receipts.git repos/classic/receipts
   release-readiness-bot:
-    path: repos/legacy/release-readiness-bot
+    path: repos/classic/release-readiness-bot
     url: git@github.com:Chrome-River/release-readiness-bot.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/release-readiness-bot.git repos/legacy/release-readiness-bot
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/release-readiness-bot.git repos/classic/release-readiness-bot
   repo_metrics:
-    path: repos/legacy/repo_metrics
+    path: repos/classic/repo_metrics
     url: git@github.com:Chrome-River/repo_metrics.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/repo_metrics.git repos/legacy/repo_metrics
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/repo_metrics.git repos/classic/repo_metrics
   report:
-    path: repos/legacy/report
+    path: repos/classic/report
     url: git@github.com:Chrome-River/report.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/report.git repos/legacy/report
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/report.git repos/classic/report
   report-scheduler:
-    path: repos/legacy/report-scheduler
+    path: repos/classic/report-scheduler
     url: git@github.com:Chrome-River/report-scheduler.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/report-scheduler.git repos/legacy/report-scheduler
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/report-scheduler.git repos/classic/report-scheduler
   reporting:
-    path: repos/legacy/reporting
+    path: repos/classic/reporting
     url: git@github.com:Chrome-River/reporting.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/reporting.git repos/legacy/reporting
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/reporting.git repos/classic/reporting
   reportmill:
-    path: repos/legacy/reportmill
+    path: repos/classic/reportmill
     url: git@github.com:Chrome-River/ReportMill.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/ReportMill.git repos/legacy/reportmill
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/ReportMill.git repos/classic/reportmill
   ressa:
-    path: repos/legacy/ressa
+    path: repos/classic/ressa
     url: git@github.com:Chrome-River/ressa.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/ressa.git repos/legacy/ressa
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/ressa.git repos/classic/ressa
   risk:
-    path: repos/legacy/risk
+    path: repos/classic/risk
     url: git@github.com:Chrome-River/risk.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/risk.git repos/legacy/risk
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/risk.git repos/classic/risk
   risk-autobot:
-    path: repos/legacy/risk-autobot
+    path: repos/classic/risk-autobot
     url: git@github.com:Chrome-River/risk-autobot.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/risk-autobot.git repos/legacy/risk-autobot
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/risk-autobot.git repos/classic/risk-autobot
   routing:
-    path: repos/legacy/routing
+    path: repos/classic/routing
     url: git@github.com:Chrome-River/routing.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/routing.git repos/legacy/routing
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/routing.git repos/classic/routing
   rtd:
-    path: repos/legacy/rtd
+    path: repos/classic/rtd
     url: git@github.com:Chrome-River/rtd.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/rtd.git repos/legacy/rtd
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/rtd.git repos/classic/rtd
   rules-regulator:
-    path: repos/legacy/rules-regulator
+    path: repos/classic/rules-regulator
     url: git@github.com:Chrome-River/rules-regulator.git
-    tags: [legacy, core]
+    tags: [classic, core]
     single_branch: true
-    clone: git clone --single-branch git@github.com:Chrome-River/rules-regulator.git repos/legacy/rules-regulator
+    clone: git clone --single-branch git@github.com:Chrome-River/rules-regulator.git repos/classic/rules-regulator
   search7:
-    path: repos/legacy/search7
+    path: repos/classic/search7
     url: git@github.com:Chrome-River/search7.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/search7.git repos/legacy/search7
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/search7.git repos/classic/search7
   security:
-    path: repos/legacy/security
+    path: repos/classic/security
     url: git@github.com:Chrome-River/security.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/security.git repos/legacy/security
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/security.git repos/classic/security
   selenium:
-    path: repos/legacy/selenium
+    path: repos/classic/selenium
     url: git@github.com:Chrome-River/selenium.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/selenium.git repos/legacy/selenium
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/selenium.git repos/classic/selenium
   shared-imaging-service:
-    path: repos/legacy/shared-imaging-service
+    path: repos/classic/shared-imaging-service
     url: git@github.com:Chrome-River/shared-imaging-service.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/shared-imaging-service.git repos/legacy/shared-imaging-service
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/shared-imaging-service.git repos/classic/shared-imaging-service
   shelter:
-    path: repos/legacy/shelter
+    path: repos/classic/shelter
     url: git@github.com:Chrome-River/shelter.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/shelter.git repos/legacy/shelter
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/shelter.git repos/classic/shelter
   software:
-    path: repos/legacy/software
+    path: repos/classic/software
     url: git@github.com:Chrome-River/Software.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/Software.git repos/legacy/software
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/Software.git repos/classic/software
   sso:
-    path: repos/legacy/sso
+    path: repos/classic/sso
     url: git@github.com:Chrome-River/SSO.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/SSO.git repos/legacy/sso
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/SSO.git repos/classic/sso
   storage:
-    path: repos/legacy/storage
+    path: repos/classic/storage
     url: git@github.com:Chrome-River/storage.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/storage.git repos/legacy/storage
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/storage.git repos/classic/storage
   sysconf:
-    path: repos/legacy/sysconf
+    path: repos/classic/sysconf
     url: git@github.com:Chrome-River/sysconf.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/sysconf.git repos/legacy/sysconf
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/sysconf.git repos/classic/sysconf
   talend:
-    path: repos/legacy/talend
+    path: repos/classic/talend
     url: git@github.com:Chrome-River/talend.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/talend.git repos/legacy/talend
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/talend.git repos/classic/talend
   tessera:
-    path: repos/legacy/tessera
+    path: repos/classic/tessera
     url: git@github.com:Chrome-River/tessera.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/tessera.git repos/legacy/tessera
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/tessera.git repos/classic/tessera
   tessera-automation:
-    path: repos/legacy/tessera-automation
+    path: repos/classic/tessera-automation
     url: git@github.com:Chrome-River/Tessera-Automation.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/Tessera-Automation.git repos/legacy/tessera-automation
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/Tessera-Automation.git repos/classic/tessera-automation
   tessera-automation-pw:
-    path: repos/legacy/tessera-automation-pw
+    path: repos/classic/tessera-automation-pw
     url: git@github.com:Chrome-River/tessera-automation-pw.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/tessera-automation-pw.git repos/legacy/tessera-automation-pw
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/tessera-automation-pw.git repos/classic/tessera-automation-pw
   tessera-libraries:
-    path: repos/legacy/tessera-libraries
+    path: repos/classic/tessera-libraries
     url: git@github.com:Chrome-River/tessera-libraries.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/tessera-libraries.git repos/legacy/tessera-libraries
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/tessera-libraries.git repos/classic/tessera-libraries
   tessera-validation:
-    path: repos/legacy/tessera-validation
+    path: repos/classic/tessera-validation
     url: git@github.com:Chrome-River/tessera-validation.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/tessera-validation.git repos/legacy/tessera-validation
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/tessera-validation.git repos/classic/tessera-validation
   tessera-web:
-    path: repos/legacy/tessera-web
+    path: repos/classic/tessera-web
     url: git@github.com:Chrome-River/tessera-web.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/tessera-web.git repos/legacy/tessera-web
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/tessera-web.git repos/classic/tessera-web
   themis:
-    path: repos/legacy/themis
+    path: repos/classic/themis
     url: git@github.com:Chrome-River/themis.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/themis.git repos/legacy/themis
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/themis.git repos/classic/themis
   themis-async:
-    path: repos/legacy/themis-async
+    path: repos/classic/themis-async
     url: git@github.com:Chrome-River/themis-async.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/themis-async.git repos/legacy/themis-async
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/themis-async.git repos/classic/themis-async
   thymeleaf-parser:
-    path: repos/legacy/thymeleaf-parser
+    path: repos/classic/thymeleaf-parser
     url: git@github.com:Chrome-River/thymeleaf-parser.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/thymeleaf-parser.git repos/legacy/thymeleaf-parser
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/thymeleaf-parser.git repos/classic/thymeleaf-parser
   timeseries-app:
-    path: repos/legacy/timeseries-app
+    path: repos/classic/timeseries-app
     url: git@github.com:Chrome-River/timeseries-app.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/timeseries-app.git repos/legacy/timeseries-app
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/timeseries-app.git repos/classic/timeseries-app
   timeseries-client:
-    path: repos/legacy/timeseries-client
+    path: repos/classic/timeseries-client
     url: git@github.com:Chrome-River/timeseries-client.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/timeseries-client.git repos/legacy/timeseries-client
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/timeseries-client.git repos/classic/timeseries-client
   timeseries-data:
-    path: repos/legacy/timeseries-data
+    path: repos/classic/timeseries-data
     url: git@github.com:Chrome-River/timeseries-data.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/timeseries-data.git repos/legacy/timeseries-data
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/timeseries-data.git repos/classic/timeseries-data
   titan:
-    path: repos/legacy/titan
+    path: repos/classic/titan
     url: git@github.com:Chrome-River/titan.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/titan.git repos/legacy/titan
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/titan.git repos/classic/titan
   transaction:
-    path: repos/legacy/transaction
+    path: repos/classic/transaction
     url: git@github.com:Chrome-River/transaction.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/transaction.git repos/legacy/transaction
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/transaction.git repos/classic/transaction
   transaction-notifier:
-    path: repos/legacy/transaction-notifier
+    path: repos/classic/transaction-notifier
     url: git@github.com:Chrome-River/transaction-notifier.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/transaction-notifier.git repos/legacy/transaction-notifier
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/transaction-notifier.git repos/classic/transaction-notifier
   transactionapi:
-    path: repos/legacy/transactionapi
+    path: repos/classic/transactionapi
     url: git@github.com:Chrome-River/transactionapi.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/transactionapi.git repos/legacy/transactionapi
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/transactionapi.git repos/classic/transactionapi
   transactionfeed-app:
-    path: repos/legacy/transactionfeed-app
+    path: repos/classic/transactionfeed-app
     url: git@github.com:Chrome-River/transactionfeed-app.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/transactionfeed-app.git repos/legacy/transactionfeed-app
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/transactionfeed-app.git repos/classic/transactionfeed-app
   tss-dashboard:
-    path: repos/legacy/tss-dashboard
+    path: repos/classic/tss-dashboard
     url: git@github.com:Chrome-River/tss-dashboard.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/tss-dashboard.git repos/legacy/tss-dashboard
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/tss-dashboard.git repos/classic/tss-dashboard
   tss-slack-bot:
-    path: repos/legacy/tss-slack-bot
+    path: repos/classic/tss-slack-bot
     url: git@github.com:Chrome-River/tss-slack-bot.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/tss-slack-bot.git repos/legacy/tss-slack-bot
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/tss-slack-bot.git repos/classic/tss-slack-bot
   tyk-gateway:
-    path: repos/legacy/tyk-gateway
+    path: repos/classic/tyk-gateway
     url: git@github.com:Chrome-River/tyk-gateway.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/tyk-gateway.git repos/legacy/tyk-gateway
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/tyk-gateway.git repos/classic/tyk-gateway
   tyk-gateway-coprocess:
-    path: repos/legacy/tyk-gateway-coprocess
+    path: repos/classic/tyk-gateway-coprocess
     url: git@github.com:Chrome-River/tyk-gateway-coprocess.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/tyk-gateway-coprocess.git repos/legacy/tyk-gateway-coprocess
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/tyk-gateway-coprocess.git repos/classic/tyk-gateway-coprocess
   ui-rules:
-    path: repos/legacy/ui-rules
+    path: repos/classic/ui-rules
     url: git@github.com:Chrome-River/ui-rules.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/ui-rules.git repos/legacy/ui-rules
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/ui-rules.git repos/classic/ui-rules
   user-account-app:
-    path: repos/legacy/user-account-app
+    path: repos/classic/user-account-app
     url: git@github.com:Chrome-River/user-account-app.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/user-account-app.git repos/legacy/user-account-app
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/user-account-app.git repos/classic/user-account-app
   user-stats:
-    path: repos/legacy/user-stats
+    path: repos/classic/user-stats
     url: git@github.com:Chrome-River/user-stats.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/user-stats.git repos/legacy/user-stats
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/user-stats.git repos/classic/user-stats
   util:
-    path: repos/legacy/util
+    path: repos/classic/util
     url: git@github.com:Chrome-River/util.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/util.git repos/legacy/util
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/util.git repos/classic/util
   vat:
-    path: repos/legacy/vat
+    path: repos/classic/vat
     url: git@github.com:Chrome-River/vat.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/vat.git repos/legacy/vat
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/vat.git repos/classic/vat
   vat-autobot:
-    path: repos/legacy/vat-autobot
+    path: repos/classic/vat-autobot
     url: git@github.com:Chrome-River/vat-autobot.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/vat-autobot.git repos/legacy/vat-autobot
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/vat-autobot.git repos/classic/vat-autobot
   vendor:
-    path: repos/legacy/vendor
+    path: repos/classic/vendor
     url: git@github.com:Chrome-River/vendor.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/vendor.git repos/legacy/vendor
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/vendor.git repos/classic/vendor
   vendor-api:
-    path: repos/legacy/vendor-api
+    path: repos/classic/vendor-api
     url: git@github.com:Chrome-River/vendor-api.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/vendor-api.git repos/legacy/vendor-api
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/vendor-api.git repos/classic/vendor-api
   version-info:
-    path: repos/legacy/version-info
+    path: repos/classic/version-info
     url: git@github.com:Chrome-River/version-info.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/version-info.git repos/legacy/version-info
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/version-info.git repos/classic/version-info
   vibecheck:
-    path: repos/legacy/vibecheck
+    path: repos/classic/vibecheck
     url: git@github.com:Chrome-River/vibecheck.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/vibecheck.git repos/legacy/vibecheck
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/vibecheck.git repos/classic/vibecheck
   xml-validation:
-    path: repos/legacy/xml-validation
+    path: repos/classic/xml-validation
     url: git@github.com:Chrome-River/xml-validation.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/xml-validation.git repos/legacy/xml-validation
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/xml-validation.git repos/classic/xml-validation
   yeager:
-    path: repos/legacy/yeager
+    path: repos/classic/yeager
     url: git@github.com:Chrome-River/yeager.git
-    tags: [legacy, unknown]
+    tags: [classic, unknown]
     single_branch: true
-    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/yeager.git repos/legacy/yeager
+    clone: git clone --depth 1 --single-branch git@github.com:Chrome-River/yeager.git repos/classic/yeager
