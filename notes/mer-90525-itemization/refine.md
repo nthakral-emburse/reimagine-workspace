@@ -2,17 +2,25 @@
 
 Refine of Epic [MER-90525](https://emburse.atlassian.net/browse/MER-90525), written 2026-11-26 with the `/refine` skill.
 
-**Status: proposal.** Nothing has been created or changed in Jira and no contract pull request has been opened.
+**Status: not approved yet.** Nothing has been created or changed in Jira and no contract pull request has been opened.
 
 Read for this document: the Epic and its eight child tickets, the Confluence page, the Figma file, and the code at these commits.
 
 | Repo | Commit read |
 | --- | --- |
-| `repos/new/api-contracts` | `main` at `3d3c0b0`, release v2.8.0. The aggregator pins 2.7.1 |
-| `repos/new/enterprise-web-aggregator` | `main` at `1e4e34b` (1.133.0) |
-| `repos/new/enterprise-web` | `main` at `96344268` (1.102.0) |
-| `repos/legacy/apollo` (read only) | `master` at `3fd046a`, read through a subagent |
+| `repos/reimagine/api-contracts` | `main` at `3d3c0b0`, release v2.8.0. The aggregator pins 2.7.1 |
+| `repos/reimagine/enterprise-web-aggregator` | `main` at `1e4e34b` (1.133.0) |
+| `repos/reimagine/enterprise-web` | `main` at `96344268` (1.102.0) |
+| `repos/classic/apollo` (read only) | `master` at `3fd046a`, read through a subagent |
 | mercury and the expense service (read only) | `master` as of 2026-11-12, findings carried over from `epic.md` section 2c |
+
+**Re-checked on 2026-12-01, before the contract.** Only what the contract depends on was read again. Classic was not.
+
+| Repo | Commit re-checked | What changed since the first read |
+| --- | --- | --- |
+| `repos/reimagine/api-contracts` | `main` at `4f4c9e4`, release v2.11.0 | One line item can now be updated with a JSON Patch, and path parameters are shared. See "Each repo today" |
+| `repos/reimagine/enterprise-web-aggregator` | `main` at `57c8089` (1.137.0) | It now pins contract 2.11.0. Nothing was added for itemization |
+| `repos/reimagine/enterprise-web` | `main` at `9d090b4d` (1.104.0) | It still pins contract 2.6.0. Nothing was added for itemization |
 
 ## Glossary
 
@@ -359,7 +367,7 @@ Not tested: deleting a child row, and submit with an unbalanced parent. Both are
 
 ### `api-contracts`
 
-Paths are under `repos/new/api-contracts/`.
+Paths are under `repos/reimagine/api-contracts/`.
 
 - **Single saves already carry the parent fields.** Create and update take `isParent`, `parentId` and `numberOfDays` (`contracts/web-aggregator/expense-reports.yaml:3220-3231`; update request at `:4006`).
 - **Reads return children one level deep** as `childLineItems` (`expense-reports.yaml:3066-3070`). The read has `isParent` but no `parentId`.
@@ -370,11 +378,15 @@ Paths are under `repos/new/api-contracts/`.
 - **A mosaic tile has `itemizationMosaic`**, a string with no description (`contracts/web-aggregator/forms.yaml:730-731`).
 - **An eWallet transaction has no folio lines**, only `subTransactions` for merges (`contracts/web-aggregator/ewallet.yaml:1062-1133`).
 - **Every operation declares `x-permissions` and `x-product-flags`** (`CONTRIBUTING.md:10-48`). Line item operations use `[]` and `{allOf: [useExpense]}` (`expense-reports.yaml:1001-1003`).
+- **Re-checked at v2.11.0 on 2026-12-01.** The line numbers above are from v2.8.0. `expense-reports.yaml` has grown by about 650 lines since, so they have moved. The parent fields are now at `:3491-3495` (create request), `:4371-4375` (update request) and `:3299,3337` (read).
+- **One line item can now be updated with a JSON Patch.** `PATCH /v1/expense-reports/{headerId}/line-items/{lineItemId}`, operation `patchLineItem`, was added in v2.10.0 (`expense-reports.yaml:1738`). The aggregator loads the line, applies the operations and saves it through the same save as the PUT. It rejects a change to `isParent`, `childLineItems` or `complianceItems` (`:1785`), and it does not cover explanations for warnings (`:1786`). The PUT is still there and is not marked deprecated (`:1603`).
+- **Path parameters are now shared.** `HeaderId` and `LineItemId` are defined once (`expense-reports.yaml:3115,3126`) and the newest operations point to them. Older operations still write them out.
+- **Unchanged since v2.8.0:** `customers.yaml` and `forms.yaml`. No operation creates or updates children.
 - **Missing:** a way to create or update several children in one call, itemization settings, folio lines.
 
 ### `enterprise-web-aggregator` (aggregator)
 
-Paths are under `repos/new/enterprise-web-aggregator/src/main/java/com/emburse/enterprise/ewa/` unless they start with `docs/`, `gradle/` or `src/`.
+Paths are under `repos/reimagine/enterprise-web-aggregator/src/main/java/com/emburse/enterprise/ewa/` unless they start with `docs/`, `gradle/` or `src/`.
 
 - **A report, a single line, a delete and a submit all go to Apollo.** `GET /v1/expense-reports/{headerId}` reads Apollo's report (`expense/controller/ExpenseReportController.java:371`; `expense/ApolloExpenseClient.java:950-959`). The single read, the single delete and submit call Apollo too (`expense/ApolloExpenseClient.java:526-533,847-856,651-658`).
 - **Create passes the parent fields to Apollo** after a pattern check. Nothing checks that the parent exists (`expense/controller/ExpenseReportController.java:1880,1938-1945`; `expense/LineItemCreateMapper.java:154-155`; `expense/ApolloExpenseClient.java:486-488`).
@@ -389,11 +401,12 @@ Paths are under `repos/new/enterprise-web-aggregator/src/main/java/com/emburse/e
 - **Line item controllers ask for no permission key**, only the Expense product (`expense/controller/ExpenseReportController.java:98`).
 - **`itemizationMosaic` points at another mosaic.** The aggregator rewrites it to the same keys as the mosaic map, so it can be looked up there (`expense/service/MosaicKeyNormalizer.java:22-24,110-118`).
 - **Standards:** generated code first, collections return `{data, meta}`, owner check before acting, controllers go through services (`docs/standards/api-design.md:77-78,126-128,147-149,160-162`). There is no rule for partial success.
-- **Contract pin:** 2.7.1 (`gradle/libs.versions.toml:20`).
+- **Contract pin:** 2.11.0 at 1.137.0 (`gradle/libs.versions.toml:20`). It was 2.7.1 at the first read.
+- **Re-checked at `57c8089` on 2026-12-01.** `patchLineItem` is in the contract but is not built yet: the only JSON Patch route is the one for a report (`expense/controller/ExpenseReportController.java:692-696`). Nothing was added for children or for the two settings. Of the files cited above, only `ExpenseReportController.java` changed (12 lines, for the report status), so its line numbers may be off by a few.
 
 ### `enterprise-web` (reimagine)
 
-Paths are under `repos/new/enterprise-web/`. `F/` stands for `src/features/expenses/`.
+Paths are under `repos/reimagine/enterprise-web/`. `F/` stands for `src/features/expenses/`.
 
 - **Report and line item calls go to the aggregator**, under the prefix `/dispatch/v1/ent-web-api`, which the dispatcher maps to the aggregator's `/v1` (`src/shared/utils/routes.ts:298-304,501,639,660`).
 - **The report table shows children but does nothing with them.** Parent rows expand and children are grouped by day. A child row has a checkbox, no click and no menu (`F/pages/ExpenseReportDetail/components/LineItemsTable/LineItemsTable.tsx:313-339,396-459`). A child has no page of its own (`F/pages/ExpenseReportDetail/components/LineItemsTable/hooks/useLineItemNavigation.ts:22-23`).
@@ -410,16 +423,17 @@ Paths are under `repos/new/enterprise-web/`. `F/` stands for `src/features/expen
 - **Work that finishes later:** there is no polling. A websocket client has two listeners (`src/shared/services/eventApp/eventAppClient.ts:4-10,140`; `src/shared/hooks/useAutomergeNotifications.ts:34-44`), and a hook highlights a row (`F/pages/ExpenseReportDetail/components/LineItemsTable/hooks/useReportLineItemHighlight.ts:37-61`). No event exists for itemization.
 - **AI widget:** the report table already sends children nested under their parent (`F/components/ExpenseReportRegistrars/ExpenseReportLineItemsViewContextRegistrar.tsx:63-70,89-94`). The line item page sends no child data (`F/components/ExpenseReportRegistrars/LineItemDetailContextRegistrar.tsx:257-264`).
 - **Permissions:** two keys are registered (`src/shared/contexts/PermissionContext.tsx:32-37`). Keys are positive only (`docs/architecture/permissions.md:123`). There is no feature flag system (`docs/maintenance/tech-debt.md:291`).
+- **Re-checked at `9d090b4d` (1.104.0) on 2026-12-01.** The contract pin is still 2.6.0 (`package.json:141`). None of the files cited above changed, apart from one line in `src/shared/api/v1/generated/line-items/line-items.zod.ts`.
 
 ### Classic: Apollo, mercury and the expense service (read only)
 
-Read through a subagent. `ERC` stands for `repos/legacy/apollo/cr-apollo/src/main/java/com/chromeriver/apollo/controller/ExpenseReportController.java`. `expense/` paths are in the expense service checkout. The browser rules (what children inherit, pushing parent changes down, the currency rounding fix, nightly charges) are in `epic.md` section 2c with their citations.
+Read through a subagent. `ERC` stands for `repos/classic/apollo/cr-apollo/src/main/java/com/chromeriver/apollo/controller/ExpenseReportController.java`. `expense/` paths are in the expense service checkout. The browser rules (what children inherit, pushing parent changes down, the currency rounding fix, nightly charges) are in `epic.md` section 2c with their citations.
 
 **How the pieces connect**
 
-`A/` stands for `repos/legacy/apollo/cr-apollo/src/main/java/com/chromeriver/apollo/`.
+`A/` stands for `repos/classic/apollo/cr-apollo/src/main/java/com/chromeriver/apollo/`.
 
-- **Apollo carries the expense service's client, data and storage code as libraries** (`repos/legacy/apollo/gradle.properties:42-43`; `repos/legacy/apollo/cr-apollo/build.gradle:774,778,828`). Whether the local expense checkout matches the version Apollo pins was not confirmed.
+- **Apollo carries the expense service's client, data and storage code as libraries** (`repos/classic/apollo/gradle.properties:42-43`; `repos/classic/apollo/cr-apollo/build.gradle:774,778,828`). Whether the local expense checkout matches the version Apollo pins was not confirmed.
 - **Two save paths.** The setting `MercuryCallingExpenseToSaveLine`, off by default, picks the path that calls the expense service or the older one (`ERC:3677-3686`). The older one saves through `blazeService.callBlaze(input, "/apollo/expense/expenseLineItem/save")` (`A/service/ExpenseReportLineItemManager.java:302`). Delete and submit have their own settings, `MercuryCallingExpenseToDeleteLineItem` and `MercuryCallingExpenseToSubmitHeader` (`ERC:1258-1313,2288-2336`).
 - **A group create is one expense service call per child:** `POST /v1/expense-report-line-items/`, up to ten at a time, then `saveCompliance` for each child, then the parent's policy results, amounts and integrity checks (`ERC:3781-3867`; `expense/expense-client/src/main/java/com/chromeriver/expense/client/ExpenseClient.java:1131-1148`). Apollo sets each child's `lineNumber` and `lineNumber2` (`ERC:4179-4208`). The expense service has a group endpoint of its own and no Apollo code calls it (`ExpenseClient.java:1064-1078`).
 - **A group update is one `PUT /v1/expense-report-line-items/{id}` per child,** up to fifteen at a time (`ERC:4272-4279`; `ExpenseClient.java:1217-1233`).
@@ -430,12 +444,12 @@ Read through a subagent. `ERC` stands for `repos/legacy/apollo/cr-apollo/src/mai
 - **HC01 is stored as a violation on the parent** (`ExpenseReportServiceImpl.java:3069-3070,3157-3172`).
 - **Submit goes to the expense service** at `/v1/expense-report-headers/{id}/submit`. It answers 200 with the policy results even when it refuses, and it does not look for HC01 by name (`ERC:2288-2336`; `expense/expense-rest/src/main/java/com/chromeriver/expense/rest/ExpenseReportHeaderController.java:336-397`).
 - **Validation errors answer HTTP 200** with a message envelope (`A/controller/ApolloAbstractController.java:67-77`; `A/controller/GlobalController.java:93-110`).
-- **Customer settings reach mercury inside the page.** Apollo writes `customerExpensePreferences` into the index page (`repos/legacy/apollo/cr-mercury/src/main/java/com/chromeriver/mercury/controller/TemplateController.java:171-189,235`; `mercury/js/templates/spring/view/index.html:102`).
+- **Customer settings reach mercury inside the page.** Apollo writes `customerExpensePreferences` into the index page (`repos/classic/apollo/cr-mercury/src/main/java/com/chromeriver/mercury/controller/TemplateController.java:171-189,235`; `mercury/js/templates/spring/view/index.html:102`).
 - **Folio lines are attached only when the flag `hg.expense.mer-19746-add-children-to-transaction` is on** (`A/controller/ExpenseTransactionController.java:406-417,467-471`). `folioChildren` is set only in the browser (`mercury/js/apps/expense/sections/report/add_expense/transactions/helpers/add_expense_transaction_lineitem_helper.js:199-221`).
 
 **Group create** (`POST /expenseReports/{headerID}/lineItemGroup`, `ERC:3667-3689`)
 
-- The acting person must own the report, otherwise 401 "Authentication failed." (`ERC:3667`; `repos/legacy/apollo/cr-apollo/src/main/java/com/chromeriver/apollo/authorization/aspect/ExpenseAuthorizationAspect.java:53-56,96-127`).
+- The acting person must own the report, otherwise 401 "Authentication failed." (`ERC:3667`; `repos/classic/apollo/cr-apollo/src/main/java/com/chromeriver/apollo/authorization/aspect/ExpenseAuthorizationAspect.java:53-56,96-127`).
 - A deleted report answers 410 and a submitted one 409 (`ERC:3731-3735`). Over the customer's line limit answers 400 (`ERC:3753-3756`).
 - **It is not all-or-nothing and never rolls back.** Depending on a flag, a child that fails is dropped without a word and the call still answers 200, or the whole call fails with earlier children already saved (`ERC:3793-3802,3921-3929`).
 - Apollo does not check that the parent can be itemized or that the amounts add up. A mismatch comes back afterwards as HC01 on the parent.
@@ -457,7 +471,7 @@ Read through a subagent. `ERC` stands for `repos/legacy/apollo/cr-apollo/src/mai
 - **An unbalanced parent can be saved but not submitted.** Submit stops on violation SC04 when parent and child totals differ by more than 0.01, and on any line in Violation (`expense/expense-persistence/src/main/java/com/chromeriver/common/expense/service/implementation/IntegrityCheckServiceImpl.java:114-121`; `.../submit/ExpenseSubmitServiceImpl.java:259-297,368-381`).
 - **"Apply to all" in classic is a group update** that sends every sibling in full. The policy rules run again on each one (`mercury/js/apps/expense/sections/report/lineitem/form/expense_lineitem_form_save_controller.js:1033-1054`; `ExpenseReportLineItemServiceImpl.java:1539-1546,2440-2443`).
 - `enableBulkRespondChildCompliance` is checked only in the browser (`mercury/js/common/views/ComplianceView.js:1497`). `usingConditionalHotelItemization` is also enforced on the server (`ERC:836-839`; `ExpenseSubmitServiceImpl.java:247-254`).
-- **Folio:** Apollo adds `children` to a transaction on `GET /expenseTransactions/{id}` when a flag is on (`repos/legacy/apollo/cr-apollo/src/main/java/com/chromeriver/apollo/controller/ExpenseTransactionController.java:406-417,467-471`). A folio line with no mapped expense type gets no type name. No server code for AI folio was found in Apollo or the expense service.
+- **Folio:** Apollo adds `children` to a transaction on `GET /expenseTransactions/{id}` when a flag is on (`repos/classic/apollo/cr-apollo/src/main/java/com/chromeriver/apollo/controller/ExpenseTransactionController.java:406-417,467-471`). A folio line with no mapped expense type gets no type name. No server code for AI folio was found in Apollo or the expense service.
 
 **Could not determine**
 
@@ -483,7 +497,7 @@ Read through a subagent. `ERC` stands for `repos/legacy/apollo/cr-apollo/src/mai
 | 5 | `forms.yaml` | A description for `itemizationMosaic` (text only) |
 | - | Folio | **Not written.** It waits on open question 1 |
 
-In both new operations `{lineItemId}` is the parent. Both declare `x-permissions: []` and `x-product-flags: {allOf: [useExpense]}`, and take the same four headers as the other line item operations.
+In both new operations `{lineItemId}` is the parent. Both declare `x-permissions: []` and `x-product-flags: {allOf: [useExpense]}`, and take the same four headers as the other line item operations. Both use the shared `HeaderId` and `LineItemId` path parameters, as `patchLineItem` does.
 
 One child at a time needs nothing new: the existing create with `parentId` already works.
 
@@ -760,7 +774,7 @@ PUT /v1/expense-reports/002d6d4c-c531-474a-ba2d-aacc85812aeb/line-items/a5f3c1e0
 8. **1 to 100 children per call**, the same limit as bulk delete. The client sends a longer stay in parts. An empty list is 400, because Apollo hangs on one for 60 seconds.
 9. **`children` is always a list**, even for one child.
 10. **`status` is an HTTP status code and is extensible.** The client treats anything outside 200 to 299 as "not saved" and shows `title`.
-11. **Update replaces each child in full**, with the same body as the single update. Apollo deletes and rewrites a child's allocations, UDAs and policy results on every save. The aggregator fills in simple fields the request left out, as the single update does.
+11. **Update replaces each child in full**, with the same body as the single update. Apollo deletes and rewrites a child's allocations, UDAs and policy results on every save. The aggregator fills in simple fields the request left out, as the single update does. **Re-checked on 2026-12-01** against the JSON Patch update added in v2.10.0, and kept: a patch cannot change `isParent` or `complianceItems`, so it cannot carry "apply to all" (decision 12), and the aggregator has not built it yet. The cost is two update styles for the client: a patch for one line, a full body for a group of children. Open question 12 asks for agreement.
 12. **"Apply to all" uses the group update.** The explanation travels as `complianceItems` on each sibling. There is no separate endpoint. The cost: the policy rules run again on every sibling saved (open question 4).
 13. **No new permission key.** Not the owner is 403, a submitted report is 409, a deleted report is 410.
 14. **The settings go on the existing preferences response**, not a new endpoint.
@@ -773,9 +787,9 @@ PUT /v1/expense-reports/002d6d4c-c531-474a-ba2d-aacc85812aeb/line-items/a5f3c1e0
 - A pull request in `Chrome-River/api-contracts` under MER-91638, started with `/contract mer-90525-itemization`.
 - It edits three existing domain files (`expense-reports.yaml`, `customers.yaml`, `forms.yaml`) and adds no file.
 - It reuses `schemas/ProblemDetail.yaml` and the existing `LineItemCreateRequest` and `LineItemUpdateRequest`.
-- The description says **Non-breaking.** That makes a minor release. The aggregator (pinned to 2.7.1) and reimagine (pinned to 2.6.0) both move to that release.
+- The description says **Non-breaking.** That makes a minor release. The aggregator (pinned to 2.11.0) and reimagine (pinned to 2.6.0) both move to that release.
 - `npm ci && npm run lint` passes before it opens.
-- **Check the clone first.** The workspace manifest points `repos/new/api-contracts` at an old fork (`nthakral-emburse/api-contracts`, last commit 2026-09-21). The clone used for this document was pointed at `Chrome-River/api-contracts` by hand.
+- **The clone is ready.** `repos/reimagine/api-contracts` points at `Chrome-River/api-contracts`, and the workspace manifest now does too. The branch `feat/mer-90525-itemization-contract` was created from v2.11.0 on 2026-12-01.
 
 ## Proposed stories
 
@@ -1064,7 +1078,7 @@ T1 contract (MER-91638)
 4. **Saving a line with `isParent` false deletes its children.** A parent save that sends the wrong value wipes the itemization. T3 has a criterion for it.
 5. **The design is not signed off** and has no nightly form, so T3 part 2 and T6 can slip.
 6. **"Apply to all" runs the policy rules again on every sibling** and goes through the endpoint that open bug MER-66553 is about.
-7. **Three contract pins.** The latest release is 2.8.0, the aggregator pins 2.7.1 and reimagine pins 2.6.0. Both must move to the release with this contract, and reimagine's line item calls still use a hand-written client.
+7. **Contract pins.** The latest release is 2.11.0. The aggregator pins it. Reimagine pins 2.6.0, five minor releases behind. Both must move to the release with this contract, and reimagine's line item calls still use a hand-written client.
 8. **Update dates.** A group save returns no new update date for the parent, and a parent save changes its children's update dates. Without the reload in decision 7, the next save answers 409.
 
 ## Open questions
@@ -1082,6 +1096,7 @@ T1 contract (MER-91638)
 | 9 | Is 100 children per call the right limit? A 30-night stay with four charges is 120 children. | Engineering | aggregator, reimagine | No |
 | 10 | Confirm: delegates acting for the owner can itemize, approvers cannot. | Product | reimagine | No |
 | 11 | What should happen to a folio line with no mapped expense type? Classic creates a child with no type. | Product | reimagine | One criterion in T4 |
+| 12 | Should the group update take a full body for each child (decision 11, as written) or a JSON Patch for each child, now that one line can be updated with a patch? My recommendation is the full body: a patch cannot carry an explanation or the parent flag, and Apollo replaces each child whole either way. | Engineering | api-contracts, aggregator, reimagine | The update operation in T1 |
 
 ## Done means
 
