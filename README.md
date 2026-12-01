@@ -1,14 +1,14 @@
 # reimagine-workspace
 
-This is the coordination workspace for the **enterprise-web reimagine project** — migrating the legacy Mercury/Apollo frontend stack to the new `enterprise-web` + `enterprise-web-aggregator` stack.
+This is the coordination workspace for the **enterprise-web reimagine project** — migrating the classic Mercury/Apollo frontend stack to the reimagine `enterprise-web` + `enterprise-web-aggregator` stack.
 
 It does **not** contain application code. Instead it holds:
 
-- **`mani.yaml`** — manifest of all repos (legacy + new), used to clone and manage them in one place
+- **`mani.yaml`** — manifest of all repos (classic + reimagine), used to clone and manage them in one place
 - **`notes/`** — per-ticket proposals, refinements, and survey findings
-- **`tools/`** — scripts for generating the manifest and enforcing read-only guards on legacy repos
+- **`tools/`** — scripts for generating the manifest and enforcing read-only guards on classic repos
 - **`.cursor/`** — AI agent rules, skills, and hooks for this workspace
-- **`CLAUDE.md`, `.claude/`** — the same setup for Claude Code. Skills are linked from `.cursor/`. The rules and the `legacy-reader` agent are copies (Claude Code can't read `.mdc`), so when you edit one in `.cursor/`, update the copy listed in `CLAUDE.md`.
+- **`CLAUDE.md`, `.claude/`** — the same setup for Claude Code. Skills are linked from `.cursor/`. The rules and the `classic-reader` agent are copies (Claude Code can't read `.mdc`), so when you edit one in `.cursor/`, update the copy listed in `CLAUDE.md`.
 
 Cloned repos live under `repos/` (git-ignored; managed by mani).
 
@@ -55,23 +55,23 @@ mani sync
 
 This will clone ~270 repos. It runs in parallel (12 forks) so it's fast, but expect it to take a few minutes on a fresh machine.
 
-> **Tip:** To sync only the new-stack repos (much faster):
+> **Tip:** To sync only the reimagine repos (much faster):
 > ```bash
-> mani sync --tags new
+> mani sync --tags reimagine
 > ```
 >
-> To sync only the legacy core repos:
+> To sync only the classic core repos:
 > ```bash
 > mani sync --tags core
 > ```
 
-### 4. Lock legacy repos against accidental pushes
+### 4. Lock classic repos against accidental pushes
 
 ```bash
 mani run lock-readonly
 ```
 
-This sets `DISABLED-READ-ONLY` as the push URL on every legacy repo so you can't accidentally push to them.
+This sets `DISABLED-READ-ONLY` as the push URL on every classic repo so you can't accidentally push to them.
 
 ---
 
@@ -88,8 +88,8 @@ mani list tasks
 mani run <task-name>
 
 # Run a task on a specific tag group
-mani run <task-name> --tags new
-mani run <task-name> --tags legacy
+mani run <task-name> --tags reimagine
+mani run <task-name> --tags classic
 
 # Run a task on a single project
 mani run <task-name> --projects enterprise-web
@@ -99,9 +99,9 @@ mani run <task-name> --projects enterprise-web
 
 | Command | What it does |
 |---------|-------------|
-| `mani run shas` | Prints the current HEAD commit SHA for every legacy repo (used to anchor findings to a point in time) |
-| `mani run lock-readonly` | Disables push URLs on all legacy repos |
-| `mani run check-readonly` | Confirms the push URL is disabled on all legacy repos |
+| `mani run shas` | Prints the current HEAD commit SHA for every classic repo (used to anchor findings to a point in time) |
+| `mani run lock-readonly` | Disables push URLs on all classic repos |
+| `mani run check-readonly` | Confirms the push URL is disabled on all classic repos |
 
 ---
 
@@ -110,18 +110,18 @@ mani run <task-name> --projects enterprise-web
 ```
 reimagine-workspace/
 ├── mani.yaml              # Repo manifest — do not hand-edit; edit repos.txt instead
-├── repos.txt              # Source of truth for repo names, URLs, and status (core/new/unknown)
+├── repos.txt              # Source of truth for repo names, URLs, and status (core/reimagine/unknown)
 ├── tools/
 │   ├── gen_manifest.py    # Regenerates mani.yaml from repos.txt
 │   ├── extract_mercury_routes.py
 │   └── hooks/
-│       └── deny_legacy_writes.py   # Hook that blocks writes to repos/legacy/
+│       └── deny_classic_writes.py   # Hook that blocks writes to repos/classic/
 ├── notes/
 │   ├── survey/            # Architecture and feature-parity survey docs
 │   └── mer-*/             # Per-ticket proposals and refinements
 └── repos/                 # Git-ignored; populated by `mani sync`
-    ├── legacy/            # READ ONLY — do not edit
-    └── new/               # Active development repos
+    ├── classic/           # READ ONLY — do not edit
+    └── reimagine/         # Active development repos
         ├── enterprise-web
         ├── enterprise-web-aggregator
         ├── api-contracts
@@ -135,11 +135,11 @@ reimagine-workspace/
 
 This workspace ships six agent skills. Four cover the feature-planning-to-contract workflow, `/triage` covers bugs, and `/pr-review` checks the code that follows. They work in both Cursor and Claude Code: type the skill name in the Cursor chat or at the Claude Code prompt. Edit them in `.cursor/skills/`; `.claude/skills/` only links there.
 
-### `/epic-create` — Feature request → proposed Epics
+### `/scope` — Feature request → proposed Epics
 
 **When to use:** at the very start, when you have a feature idea or a Confluence doc but no Epics yet.
 
-Give it a plain-language feature request or a Confluence page URL. It checks the [MER-73162 initiative](https://emburse.atlassian.net/browse/MER-73162) for duplicates, reads the codebase, dispatches a `legacy-reader` subagent for classic behavior, and writes a proposed set of Epics to `notes/epic-draft-<slug>/proposal.md`. Nothing is created in Jira until you explicitly approve.
+Give it a plain-language feature request or a Confluence page URL. It checks the [MER-73162 initiative](https://emburse.atlassian.net/browse/MER-73162) for duplicates, reads the codebase, dispatches a `classic-reader` subagent for classic behavior, and writes a proposed set of Epics to `notes/epic-draft-<slug>/proposal.md`. Nothing is created in Jira until you explicitly approve.
 
 Each proposed Epic includes:
 - Background (what's missing and why it matters)
@@ -198,7 +198,7 @@ The proposal is approved when a person says so — never automatically. After ap
 
 **When to use:** after `/refine` or `/propose` is approved and before any implementation starts.
 
-Give it the note ID (e.g. `/contract mer-83653-memorize-line-item`). It reads the **Contract** section of the approved document, translates it into valid OpenAPI 3.1.0 YAML, and appends it to the correct domain file in `repos/new/api-contracts/contracts/web-aggregator/`. It then runs `npx spectral lint` and fixes any errors.
+Give it the note ID (e.g. `/contract mer-83653-memorize-line-item`). It reads the **Contract** section of the approved document, translates it into valid OpenAPI 3.1.0 YAML, and appends it to the correct domain file in `repos/reimagine/api-contracts/contracts/web-aggregator/`. It then runs `npx spectral lint` and fixes any errors.
 
 Domain file routing:
 
@@ -218,7 +218,7 @@ It stops before opening the PR — that is a human step. Merge the contract PR b
 
 **When to use:** for a bug ticket. A bug has no Epic and usually no contract, so it skips `/refine` and `/contract`.
 
-Give it a Jira bug key (or a plain-language description). It traces the request through every layer it passes: enterprise-web, the aggregator, and Apollo and mercury through `legacy-reader`. It finds the root cause from the code, not from the ticket's guess. It writes `notes/<scope-id>/triage.md`, plus `findings.md` when legacy behaviour is part of the cause.
+Give it a Jira bug key (or a plain-language description). It traces the request through every layer it passes: enterprise-web, the aggregator, and Apollo and mercury through `classic-reader`. It finds the root cause from the code, not from the ticket's guess. It writes `notes/<scope-id>/triage.md`, plus `findings.md` when classic behaviour is part of the cause.
 
 The triage document includes:
 - A plain summary (readable by anyone, not just engineers)
@@ -228,7 +228,7 @@ The triage document includes:
 - Blast radius: what else hits the same cause, and what depends on what the fix changes (including both QA repos)
 - A fix plan for each repo, the regression test that would have caught it, and a definition of done
 
-When the cause is in legacy, legacy stays read-only. The plan works around it in the new repos and records a finding. If the fix needs an endpoint change, `/triage` stops and hands off to `/propose` and then `/contract`. The plan is approved when a person says so, and then you implement it.
+When the cause is in classic, classic stays read-only. The plan works around it in the reimagine repos and records a finding. If the fix needs an endpoint change, `/triage` stops and hands off to `/propose` and then `/contract`. The plan is approved when a person says so, and then you implement it.
 
 ---
 
@@ -255,7 +255,7 @@ It prints the report and a verdict: blocked, needs changes, or ready for a revie
 Feature idea or Confluence doc
     │
     ▼
-/epic-create <request>      Check for duplicates, read code, propose Epics → notes/epic-draft-<slug>/proposal.md
+/scope <request>            Check for duplicates, read code, propose Epics → notes/epic-draft-<slug>/proposal.md
     │  (you approve)
     ▼
 Epics created in Jira under MER-73162
@@ -308,6 +308,6 @@ The skills never write product code, never create Jira issues automatically, nev
 
 ---
 
-## Legacy repos are read-only
+## Classic repos are read-only
 
-Everything under `repos/legacy/` is read-only by convention. Three things enforce it: the agent hook `tools/hooks/deny_legacy_writes.py` (wired into both `.cursor/hooks.json` and `.claude/settings.json`), a Claude Code `permissions.deny` rule, and the disabled push URLs from `mani run lock-readonly`. Run `python3 tools/hooks/test_deny_legacy_writes.py` after changing the hook. If you need to document a finding about legacy behaviour, write it to `notes/<feature>/findings.md` instead. Changes to legacy code are out of scope until a later phase.
+Everything under `repos/classic/` is read-only by convention. Three things enforce it: the agent hook `tools/hooks/deny_classic_writes.py` (wired into both `.cursor/hooks.json` and `.claude/settings.json`), a Claude Code `permissions.deny` rule, and the disabled push URLs from `mani run lock-readonly`. Run `python3 tools/hooks/test_deny_classic_writes.py` after changing the hook. If you need to document a finding about classic behaviour, write it to `notes/<feature>/findings.md` instead. Changes to classic code are out of scope until a later phase.

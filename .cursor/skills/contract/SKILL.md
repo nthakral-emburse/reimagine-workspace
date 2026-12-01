@@ -9,7 +9,7 @@ description: Translate an approved proposal or refine document into OpenAPI YAML
 
 Reads an approved `refine.md` or `proposal.md` from the `notes/` directory and
 translates the **Contract** section into OpenAPI YAML. Appends the result to the
-correct domain file in `repos/new/api-contracts/contracts/web-aggregator/`. Runs
+correct domain file in `repos/reimagine/api-contracts/contracts/web-aggregator/`. Runs
 `npx spectral lint` and fixes any errors. Does not open the PR — that is a human step.
 
 ## When to use this
@@ -44,16 +44,16 @@ A note id — the slug under `notes/`. Examples:
 
 ### 0. Check the branch
 
-Before touching any file in `repos/new/api-contracts`, confirm that repo is on a feature
+Before touching any file in `repos/reimagine/api-contracts`, confirm that repo is on a feature
 branch, not `main`:
 
 ```bash
-cd repos/new/api-contracts && git branch --show-current
+cd repos/reimagine/api-contracts && git branch --show-current
 ```
 
 If it is on `main`, stop and ask the user to create a branch first:
 
-> "Please create a feature branch in `repos/new/api-contracts` before I make changes.
+> "Please create a feature branch in `repos/reimagine/api-contracts` before I make changes.
 > Suggested name: `feat/<note-id>-contract`"
 
 Do not proceed until the branch is confirmed.
@@ -106,7 +106,7 @@ path), there is no new path block to add — only schema changes in the relevant
 | `/v1/users/…`, `/v1/authorization/…`, `/v1/navigation/…`, `/v1/config`, `/v1/echo`, `/v1/activity-log` | `session.yaml` |
 | A genuinely new top-level resource (e.g. `/v1/customers/…`) | Create a new file named after the resource (`customers.yaml`). Use the same `openapi: 3.1.0` / `info` / `servers` header as the other domain files. |
 
-All domain files live in `repos/new/api-contracts/contracts/web-aggregator/`.
+All domain files live in `repos/reimagine/api-contracts/contracts/web-aggregator/`.
 
 ### 4. Check what already exists in the domain file
 
@@ -117,7 +117,7 @@ Open the domain file. Confirm:
 - The schema names you plan to add do not already exist under `components/schemas`.
 
 Shared schemas (`ProblemDetail`, `Uda`, `UdaDto`, `ImageDto`, `JsonNode`) live in
-`repos/new/api-contracts/schemas/` and are already referenced with
+`repos/reimagine/api-contracts/schemas/` and are already referenced with
 `$ref: '../../schemas/Foo.yaml'`. Use those references — do not redefine them.
 
 ### 5. Write the OpenAPI YAML
@@ -179,7 +179,7 @@ Do not touch any existing content.
 ### 7. Run spectral lint
 
 ```bash
-cd repos/new/api-contracts
+cd repos/reimagine/api-contracts
 npx spectral lint contracts/**/*.yaml
 ```
 
@@ -202,7 +202,7 @@ Print:
 6. **What to do next:**
 
 ```
-cd repos/new/api-contracts
+cd repos/reimagine/api-contracts
 git add -A
 git commit -m "feat(<domain>): <one-line description> (<ticket-id>)"
 git push

@@ -1,11 +1,11 @@
 ---
-name: epic-create
+name: scope
 description: Given a feature request (plain prompt) or a Confluence document URL, explore both the classic and reimagine codebases, check the MER-73162 initiative for duplicates, and produce a proposed set of Epics with clear acceptance criteria. Phase 1 proposes Epics. Phase 2 creates them in Jira under MER-73162. Use when someone asks to create an Epic, plan a feature, or scope new work for the reimagine project.
 disable-model-invocation: true
 icon: layers
 ---
 
-# epic-create
+# scope
 
 You are a lead architect who knows this system deeply. You work closely with product. Your
 job is to keep things **simple and clean** — the codebase is already complex enough.
@@ -30,13 +30,13 @@ Always use these terms:
 
 | Repo | What it is |
 |---|---|
-| `repos/new/enterprise-web` | React frontend (reimagine) |
-| `repos/new/enterprise-web-aggregator` | Java backend facade (aggregator) |
-| `repos/new/api-contracts` | OpenAPI specs |
-| `repos/legacy/mercury` | Classic frontend — READ-ONLY |
-| `repos/legacy/apollo` | Classic backend — READ-ONLY |
+| `repos/reimagine/enterprise-web` | React frontend (reimagine) |
+| `repos/reimagine/enterprise-web-aggregator` | Java backend facade (aggregator) |
+| `repos/reimagine/api-contracts` | OpenAPI specs |
+| `repos/classic/mercury` | Classic frontend — READ-ONLY |
+| `repos/classic/apollo` | Classic backend — READ-ONLY |
 
-**Never read legacy files in this conversation.** Dispatch `legacy-reader` subagents.
+**Never read classic files in this conversation.** Dispatch `classic-reader` subagents.
 
 ---
 
@@ -82,7 +82,7 @@ State the duplicate analysis clearly. A reader should not have to guess.
 
 ### 3a. Read reimagine
 
-Open `repos/new/enterprise-web/AGENTS.md` and `repos/new/enterprise-web/docs/architecture/permissions.md` first. They set the context for everything else.
+Open `repos/reimagine/enterprise-web/AGENTS.md` and `repos/reimagine/enterprise-web/docs/architecture/permissions.md` first. They set the context for everything else.
 
 Then look at the areas the feature touches. Cite real file paths. The goal is to know:
 - What already exists in reimagine that the feature can build on
@@ -91,13 +91,13 @@ Then look at the areas the feature touches. Cite real file paths. The goal is to
 
 ### 3b. Read the aggregator
 
-Open `repos/new/enterprise-web-aggregator/README.md` and any relevant controller or service files. Know:
+Open `repos/reimagine/enterprise-web-aggregator/README.md` and any relevant controller or service files. Know:
 - Which endpoints already exist for this feature area
 - What is missing in the aggregator
 
 ### 3c. Read classic (via subagent — required)
 
-Dispatch one `legacy-reader` subagent per legacy repo the feature touches.
+Dispatch one `classic-reader` subagent per classic repo the feature touches.
 
 Brief it with: the feature goal, entry points you suspect (route names, menu items, screen names), and this instruction:
 
@@ -162,7 +162,7 @@ Testable statements. Each one must be true before the Epic is done.
 - [ ] The AI widget receives screen context describing the entities and actions on screen
 
 **For parity Epics:**
-- [ ] Behavior matches classic for all cases confirmed by the legacy-reader report
+- [ ] Behavior matches classic for all cases confirmed by the classic-reader report
 - [ ] Any case marked "Could not determine" is listed as an open question
 
 ### Risks
@@ -203,13 +203,13 @@ Before printing, check every item:
 
 - [ ] Confluence page was read in full (if one was given)
 - [ ] MER-73162 children were fetched and duplicate analysis is complete
-- [ ] Legacy behavior was read via a subagent — not guessed
+- [ ] Classic behavior was read via a subagent — not guessed
 - [ ] Every Epic cites at least two files from the relevant reimagine repo
 - [ ] Permissions and customer configuration are addressed in every Epic that has a gated feature
 - [ ] Every Epic with a UI includes accessibility ACs
 - [ ] Every Epic has the `reimagine` label
 - [ ] No Epic duplicates an active existing Epic in MER-73162
-- [ ] Every claim about classic behavior cites a file path from the legacy-reader report
+- [ ] Every claim about classic behavior cites a file path from the classic-reader report
 - [ ] The proposal contains no implementation code
 
 Then print the proposal document path and the duplicate analysis table, followed by the proposed Epic list. End with exactly:
@@ -294,7 +294,7 @@ Use this structure for every Epic description sent to Jira:
 ## Hard rules
 
 - Never write product code.
-- `repos/legacy/` is read-only. Never read it in this conversation — use `legacy-reader`.
+- `repos/classic/` is read-only. Never read it in this conversation — use `classic-reader`.
 - Do not create Jira issues until the user explicitly approves.
 - Do not propose an Epic you have not explored in the codebase.
 - Do not copy classic's implementation patterns — only its behavior and rules.

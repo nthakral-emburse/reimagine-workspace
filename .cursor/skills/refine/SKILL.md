@@ -77,7 +77,7 @@ tickets costs a cleanup.
 
 - **Phase 1 only:** Do not create, edit, or transition any Jira issue until the user explicitly approves the split.
 - Never write product code, and never open the contract pull request yourself.
-- `repos/legacy/` is read-only.
+- `repos/classic/` is read-only.
 - The Epic says what someone wants. Only the code says what exists. Never describe
   today's behavior from the Epic text.
 - **Every story passes the story checklist.** The checklist in step 6b decides how the
@@ -110,16 +110,16 @@ Include a short glossary at the top of every refine.md that defines at minimum: 
 
 | Repo | What it is |
 | --- | --- |
-| `repos/new/api-contracts` | OpenAPI specs — the source of truth for every shape |
-| `repos/new/enterprise-web-aggregator` | Java backend (aggregator) |
-| `repos/new/enterprise-web` | React frontend (reimagine) |
-| `repos/new/qa-enterprise` | Playwright tests (TypeScript) |
-| `repos/legacy/mercury`, `repos/legacy/apollo` | How classic behaves today — read-only |
+| `repos/reimagine/api-contracts` | OpenAPI specs — the source of truth for every shape |
+| `repos/reimagine/enterprise-web-aggregator` | Java backend (aggregator) |
+| `repos/reimagine/enterprise-web` | React frontend (reimagine) |
+| `repos/reimagine/qa-enterprise` | Playwright tests (TypeScript) |
+| `repos/classic/mercury`, `repos/classic/apollo` | How classic behaves today — read-only |
 
-### Reading legacy
+### Reading classic
 
-Do not read legacy files in this conversation. Dispatch the `legacy-reader` subagent once
-per legacy repo and work from its report. Brief it with the Epic and any known entry
+Do not read classic files in this conversation. Dispatch the `classic-reader` subagent once
+per classic repo and work from its report. Brief it with the Epic and any known entry
 points from `notes/survey/mercury-routes.csv`.
 
 Ask it for RULES, not screens: what determines each status, count, or label; what is
@@ -137,7 +137,7 @@ under "Could not determine".
 Keep this shallow at refine time. You need enough to split the work, not enough to design
 it.
 
-`repos/legacy/` is not indexed, so search will not reach it. The subagent greps and opens
+`repos/classic/` is not indexed, so search will not reach it. The subagent greps and opens
 files by path.
 
 ---
@@ -195,7 +195,7 @@ Also say which kind of Epic this is:
 After the survey, write one section that explains how the feature worked before
 enterprise-web and the aggregator existed: mercury, Apollo and the services behind Apollo.
 It describes classic only. What reimagine has today belongs in "Each repo today".
-Someone who has never opened the legacy code should finish it knowing which system does
+Someone who has never opened the classic code should finish it knowing which system does
 what. It has these six parts, in this order:
 
 1. **The systems and how they connect.** One diagram in a code block: mercury, Apollo, and
@@ -215,7 +215,7 @@ what. It has these six parts, in this order:
 
 Rules for this section:
 
-- Read the legacy code through `legacy-reader` only, as in "Reading legacy" above.
+- Read the classic code through `classic-reader` only, as in "Reading classic" above.
 - No file citations here. Every statement must be backed by a cited line under the
   classic part of "Each repo today". If it is not, add the cited line there or remove the
   statement.
@@ -263,7 +263,7 @@ For everything new this Epic adds, answer:
    flag test from that file. Each bucket maps to a different EWA endpoint — getting this
    wrong means building the wrong endpoint.
 2. **If it is a Permission:** name the key in `service:resource[.subResource]:action[.qualifier]`
-   format. If the legacy flag starts with `disable`, `hide`, or `isXxxPreviewOnly`, it is
+   format. If the classic flag starts with `disable`, `hide`, or `isXxxPreviewOnly`, it is
    an inverted permission — check the mapping table in the spike doc and flip to positive
    form before naming the key.
 3. **What does the user see without the permission?** Hidden, disabled, or a no-access

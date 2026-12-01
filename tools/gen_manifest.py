@@ -14,27 +14,27 @@ specs:
     ignore_non_existing: true
 
 targets:
-  legacy:
-    tags: [legacy]
-  new:
-    tags: [new]
+  classic:
+    tags: [classic]
+  reimagine:
+    tags: [reimagine]
 
 tasks:
   shas:
     desc: "Record the exact commit every finding came from"
-    target: legacy
+    target: classic
     spec: fast
     cmd: git rev-parse HEAD
 
   lock-readonly:
-    desc: "Make pushes to legacy repos fail"
-    target: legacy
+    desc: "Make pushes to classic repos fail"
+    target: classic
     spec: fast
     cmd: git remote set-url --push origin DISABLED-READ-ONLY
 
   check-readonly:
     desc: "Confirm the push URL is disabled"
-    target: legacy
+    target: classic
     spec: fast
     cmd: git remote get-url --push origin
 
@@ -43,7 +43,7 @@ projects:
 
 def main():
     lines = [HEADER]
-    count = {"core": 0, "likely": 0, "unknown": 0, "new": 0}
+    count = {"core": 0, "likely": 0, "unknown": 0, "reimagine": 0}
 
     with open("repos.txt") as f:
         for raw in f:
@@ -57,20 +57,20 @@ def main():
             name, url, status = parts[0], parts[1], parts[2]
             count[status] = count.get(status, 0) + 1
 
-            if status == "new":
-                path = f"repos/new/{name}"
+            if status == "reimagine":
+                path = f"repos/reimagine/{name}"
                 lines.append(f"""  {name}:
     path: {path}
     url: {url}
-    tags: [new]
+    tags: [reimagine]
 """)
             else:
-                path = f"repos/legacy/{name}"
+                path = f"repos/classic/{name}"
                 depth = "" if status == "core" else " --depth 1"
                 lines.append(f"""  {name}:
     path: {path}
     url: {url}
-    tags: [legacy, {status}]
+    tags: [classic, {status}]
     single_branch: true
     clone: git clone{depth} --single-branch {url} {path}
 """)

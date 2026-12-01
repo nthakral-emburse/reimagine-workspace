@@ -3,7 +3,7 @@
 
 import os, re, csv
 
-ROOT = "repos/legacy/mercury/js"
+ROOT = "repos/classic/mercury/js"
 OUT_DIR = "notes/survey"
 
 # matches:  routes: { ... }   or   appRoutes: { ... }
