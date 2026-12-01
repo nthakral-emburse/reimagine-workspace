@@ -104,6 +104,8 @@ Say which this ticket is.
   - aggregator: one decision per implementation rule `API-20` to `API-31` in
     `repos/reimagine/enterprise-web-aggregator/docs/standards/api-design.md`, named by the rule. For
     example: `API-27: needs expense:report:recall; a report from another customer returns 404`.
+    Then one decision per security rule in `security.md` next to this skill, `SEC-01` onward.
+    For example: `SEC-02: same as API-27`.
   - enterprise-web, using `docs/architecture/permissions.md` and `docs/architecture/page-awareness.md`
     in that repo:
     - `AC-PERM-n`: what is gated, and by which `PERMISSION_KEYS` entry; what a user without the

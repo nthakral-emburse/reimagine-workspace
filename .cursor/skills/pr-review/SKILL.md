@@ -118,7 +118,7 @@ Give a verdict for every:
 
 - numbered item under this repo's **Proposal**, or its **Fix plan** in a triage
 - acceptance criterion `AC-n`, and the repo's own groups when the plan lists them: the `API-20`
-  to `API-31` decisions for the aggregator, and `AC-PERM-n`, `AC-A11Y-n` and `AC-CTX-n` for
+  to `API-31` and `SEC-n` decisions for the aggregator, and `AC-PERM-n`, `AC-A11Y-n` and `AC-CTX-n` for
   enterprise-web
 - **Definition of done** line tagged with this repo
 - **Shared decision** this repo must honour: status codes, error shape, who owns user-facing text
