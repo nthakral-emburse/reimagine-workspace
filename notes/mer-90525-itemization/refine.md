@@ -12,7 +12,7 @@ Read for this document: the Epic and its eight child tickets, the Confluence pag
 | `repos/new/enterprise-web-aggregator` | `main` at `1e4e34b` (1.133.0) |
 | `repos/new/enterprise-web` | `main` at `96344268` (1.102.0) |
 | `repos/legacy/apollo` (read only) | `master` at `3fd046a`, read through a subagent |
-| mercury and the expense service (read only) | `master` as of 2026-11-12, findings carried over from `proposal.md` section 2c |
+| mercury and the expense service (read only) | `master` as of 2026-11-12, findings carried over from `epic.md` section 2c |
 
 ## Glossary
 
@@ -111,7 +111,7 @@ Related tickets outside the Epic:
 
 How itemization worked before enterprise-web and the aggregator existed: the mercury browser app, Apollo, and the services behind Apollo. Classic customers still run on this. The aggregator is a layer in front of it, so everything here still happens underneath reimagine.
 
-This section carries no file citations. Each statement is backed by a cited line under "Classic" in "Each repo today" below, or in `proposal.md` section 2c for the rules in mercury. All of it was read through a subagent.
+This section carries no file citations. Each statement is backed by a cited line under "Classic" in "Each repo today" below, or in `epic.md` section 2c for the rules in mercury. All of it was read through a subagent.
 
 ### 1. The systems and how they connect
 
@@ -413,7 +413,7 @@ Paths are under `repos/new/enterprise-web/`. `F/` stands for `src/features/expen
 
 ### Classic: Apollo, mercury and the expense service (read only)
 
-Read through a subagent. `ERC` stands for `repos/legacy/apollo/cr-apollo/src/main/java/com/chromeriver/apollo/controller/ExpenseReportController.java`. `expense/` paths are in the expense service checkout. The browser rules (what children inherit, pushing parent changes down, the currency rounding fix, nightly charges) are in `proposal.md` section 2c with their citations.
+Read through a subagent. `ERC` stands for `repos/legacy/apollo/cr-apollo/src/main/java/com/chromeriver/apollo/controller/ExpenseReportController.java`. `expense/` paths are in the expense service checkout. The browser rules (what children inherit, pushing parent changes down, the currency rounding fix, nightly charges) are in `epic.md` section 2c with their citations.
 
 **How the pieces connect**
 
