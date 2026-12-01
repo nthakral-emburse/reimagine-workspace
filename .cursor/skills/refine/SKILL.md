@@ -1,6 +1,6 @@
 ---
 name: refine
-description: Turn one Jira Epic into a high-level design, an OpenAPI contract, and a proposed set of stories checked against a story checklist. Works for an Epic with or without tickets: it proposes new stories and suggests what to do with each existing ticket. Writes notes/<epic-id>/refine.md. Never writes product code. Never creates Jira tickets.
+description: Turn one Jira Epic into a high-level design, an OpenAPI contract, and a proposed set of stories checked against a story checklist. Works for an Epic with or without tickets: it proposes new stories and suggests what to do with each existing ticket. Writes notes/<epic-id>/refine.md and notes/<epic-id>/classic.md. Never writes product code. Never creates Jira tickets.
 disable-model-invocation: true
 icon: git-branch
 ---
@@ -10,14 +10,21 @@ icon: git-branch
 ## What this does
 
 You give it an Epic. It reads the code in every repo the Epic touches, then writes **one
-document** containing:
+planning document** containing:
 
 1. The solution, in plain language
 2. The API contract — written once, so every repo builds the same shape
 3. A proposed set of stories, each checked against the story checklist in step 6. When the
    Epic already has tickets, a suggested action for each one
 
-**Output:** one file — `notes/<epic-id>/refine.md`
+It also saves what it learned about classic in a second file, so the classic code is
+surveyed once for the Epic. `/propose` reads that file for every ticket instead of
+surveying classic again.
+
+**Output:** two files
+
+- `notes/<epic-id>/refine.md` — the planning document
+- `notes/<epic-id>/classic.md` — how classic behaves for this feature, with citations
 
 **What it does not do:** write code, create Jira tickets, open the contract pull request,
 or design any single ticket in detail. That last one is `propose`'s job.
@@ -134,8 +141,12 @@ disables, or alters behaviour), and whether the check is browser-only or also en
 the server. Server-side checks need the apollo reader; if neither can cite one, it goes
 under "Could not determine".
 
-Keep this shallow at refine time. You need enough to split the work, not enough to design
-it.
+Cover every rule in the Epic's scope. This is the one survey of classic for the whole
+Epic: `/propose` reuses it for each ticket, so a rule left out here is a second survey
+later. The reimagine repos are different: keep those shallow at refine time (step 2).
+
+If `notes/<epic-id>/classic.md` already exists, do not start again. Follow "When
+`classic.md` already exists" in step 2.
 
 `repos/classic/` is not indexed, so search will not reach it. The subagent greps and opens
 files by path.
@@ -190,13 +201,18 @@ Also say which kind of Epic this is:
 - **Parity** — match what mercury does today
 - **Standard-setting** — mercury shows what can go wrong, but do not copy how it presents it
 
-### Classic architecture — one section, written from the survey
+### Classic behaviour — saved once in `classic.md`
 
-After the survey, write one section that explains how the feature worked before
-enterprise-web and the aggregator existed: mercury, Apollo and the services behind Apollo.
-It describes classic only. What reimagine has today belongs in "Each repo today".
-Someone who has never opened the classic code should finish it knowing which system does
-what. It has these six parts, in this order:
+Write what you learn about classic to its own file, `notes/<epic-id>/classic.md`, not into
+`refine.md`. It explains how the feature worked before enterprise-web and the aggregator
+existed: mercury, Apollo and the services behind Apollo. `/propose` reads it for every
+ticket in the Epic, so it has to stand on its own. Someone who has never opened the
+classic code should finish it knowing which system does what.
+
+The file starts with **What was read**: the Epic key, the date, and a table with one row
+per classic repo giving the branch and the commit that was read.
+
+Then these six parts, in this order:
 
 1. **The systems and how they connect.** One diagram in a code block: mercury, Apollo, and
    each service or store behind Apollo, with an arrow for each call. Under it, a table with
@@ -213,16 +229,78 @@ what. It has these six parts, in this order:
 6. **Weak points of this design.** Three to seven bullets on what a client other than
    mercury has to work around.
 
-Rules for this section:
+The file ends with two sections:
+
+- **Findings.** The cited lines from the `classic-reader` reports, grouped by repo. Each
+  one is a statement with a file path and line number.
+- **Could not determine.** Everything the reader could not find or could not cite. Each
+  item says what would settle it: a person, a log query, a database check, or a repo that
+  is not in the workspace. Each item is also an open question or a spike in `refine.md`,
+  so it gets an answer before the stories that depend on it start. `/propose` does not
+  look for it again.
+
+Rules for this file:
 
 - Read the classic code through `classic-reader` only, as in "Reading classic" above.
-- No file citations here. Every statement must be backed by a cited line under the
-  classic part of "Each repo today". If it is not, add the cited line there or remove the
-  statement.
+- Parts 1 to 6 carry no file citations. Every statement in them must be backed by a line
+  under "Findings". If it is not, add the cited line there or remove the statement.
 - Write what the code does, not what a ticket or a Confluence page says it does.
-- When something could not be found, list it under "Could not determine" at the end of
-  the section. Do not guess.
-- If classic has no such feature, write one line saying so and leave the six parts out.
+- Do not guess. What could not be found goes under "Could not determine".
+- It describes classic only. What reimagine has today goes in `refine.md`.
+- If classic has no such feature, still write the file: "What was read", then one line
+  saying classic has no such feature. That tells `/propose` the question was asked.
+
+In `refine.md`, do not copy the file. Write a short "Classic behaviour" section: three
+to five sentences on how classic does it, and a link to `classic.md`.
+
+#### When `classic.md` already exists
+
+Do not survey classic again. Bring the file up to date:
+
+1. Read it in full.
+2. Check whether classic changed since the file was written. "What was read", at the top
+   of the file, gives the commit of each classic repo on the day it was read.
+   `mani run shas` prints the commit of each repo today. For each repo:
+   - The two commits are the same: the repo has not changed. Keep what the file says.
+   - The two commits differ: the repo was updated after the file was written, so a
+     statement in the file may be out of date. Ask `classic-reader` one question: which
+     of the files listed under "Findings" changed between the two commits? Have it read
+     those files again, and no others.
+3. Ask `classic-reader` only for what the file does not answer for this Epic's scope.
+4. Update the file: correct what changed, add the new cited lines under "Findings", and
+   add a row to "What was read" with today's date and the commit.
+
+### Reimagine architecture today — one section, written from the survey
+
+In `refine.md`, right after the short "Classic behaviour" section, write a section that
+explains the existing architecture: what enterprise-web and the aggregator do for this feature today, before
+this Epic changes anything. It has these four parts, in this order:
+
+1. **The systems and how they connect.** One diagram in a code block: enterprise-web, the
+   aggregator, and Apollo and each service the aggregator calls for this feature, with an
+   arrow for each call. Under it, a table with one row per system and what it does for
+   this feature today.
+2. **The path of each action today.** A table with one row per user action the Epic
+   touches, the same actions as part 2 of `classic.md`. Three columns: the
+   aggregator endpoint enterprise-web calls, what the aggregator calls behind it, and a
+   status. The status is one of "Works", "The API works, no screen uses it" or "Not
+   built".
+3. **Which classic rules reimagine has today.** A table with one row per rule from part 4
+   of `classic.md`. For each rule, write one of: "Built in enterprise-web",
+   "Built in the aggregator", "Applies already" (it runs on a server the aggregator
+   calls) or "Not built".
+4. **What is missing.** Three to six bullets. Each names one gap this Epic fills and the
+   contract change or story that fills it.
+
+Rules for this section:
+
+- It describes reimagine only. How classic works stays in `classic.md`.
+- No file citations here. Every statement must be backed by a cited line in "Each repo
+  today". If it is not, add the cited line there or remove the statement.
+- "Works" and "Applies already" come from reading the code. When it was not run in a
+  deployed environment, write "not tested" under the table.
+- If reimagine has nothing for this feature yet, say so in one line and keep parts 1
+  and 4.
 
 ## 3. Write the contract — once
 
@@ -496,7 +574,8 @@ Do not propose a ticket for work with no acceptance criteria of its own.
 ## 7. Write the document
 
 Save to `notes/<epic-id>/refine.md`, where `<epic-id>` is the lowercased Epic key plus a
-short slug — e.g. `mer-79896-bulk-validate`.
+short slug — e.g. `mer-79896-bulk-validate`. `classic.md` from step 2 goes in the same
+folder.
 
 In this order:
 
@@ -506,22 +585,24 @@ In this order:
 3. **Existing designs** — Confluence pages and Figma screens found, and every place the
    code disagrees with them. Link the Figma file and list the states it shows.
 4. **Tickets already open** — from step 1 with what each one covers, or "none".
-5. **Classic architecture** — the six parts from step 2, in one section: the systems,
-   what happens on each action, how the data is stored, where each rule runs, settings
-   and flags, and weak points. It covers mercury, Apollo and the services behind Apollo,
-   not reimagine.
-6. **Each repo today** — the survey from step 2, with its file citations.
-7. **Parity or standard-setting** — one line and why.
-8. **The contract** — from step 3, in full, including whether it is breaking, and the
+5. **Classic behaviour** — three to five sentences on how classic does it, and a link to
+   `classic.md`. The detail lives in that file and is not copied here.
+6. **Reimagine architecture today** — the four parts from step 2, in one section: the
+   systems, the path of each action today, which classic rules reimagine has, and what
+   is missing. It covers enterprise-web and the aggregator, not classic.
+7. **Each repo today** — the survey from step 2 for the reimagine repos, with its file
+   citations. Classic is in `classic.md`.
+8. **Parity or standard-setting** — one line and why.
+9. **The contract** — from step 3, in full, including whether it is breaking, and the
    permission key that gates each new screen, action, and endpoint.
-9. **Proposed stories** — from step 6, numbered. Start with the count and the table of
-   existing tickets with the suggested action for each. Then one section per story.
-10. **Order of work** — what goes first, what can run in parallel, what blocks what. Name
+10. **Proposed stories** — from step 6, numbered. Start with the count and the table of
+    existing tickets with the suggested action for each. Then one section per story.
+11. **Order of work** — what goes first, what can run in parallel, what blocks what. Name
     the first ticket that delivers something visible; it should not be last.
-11. **Risks** — what could go wrong that reading the code could not settle.
-12. **Open questions** — numbered, each saying which repo it affects and whether it blocks.
-13. **Done means** — testable statements for the whole Epic.
-14. **What happens next** — the table below, filled in for the real tickets.
+12. **Risks** — what could go wrong that reading the code could not settle.
+13. **Open questions** — numbered, each saying which repo it affects and whether it blocks.
+14. **Done means** — testable statements for the whole Epic.
+15. **What happens next** — the table below, filled in for the real tickets.
 
 | Ticket | Next step |
 | --- | --- |
@@ -534,8 +615,11 @@ In this order:
 
 This is your own pass, not an approval. Confirm every line before printing:
 
-- [ ] Every repo has a "today" section citing two or more of its own files
-- [ ] "Classic architecture" has all six parts from step 2, describes classic only, and every statement in it has a cited line in "Each repo today"
+- [ ] Every new repo the Epic touches has a "today" section citing two or more of its own files
+- [ ] `classic.md` exists, starts with the commits that were read, has all six parts, and every statement in them has a cited line under "Findings"
+- [ ] Every item under "Could not determine" in `classic.md` says what would settle it, and is an open question or a spike in `refine.md`
+- [ ] `refine.md` has a short "Classic behaviour" section that links to `classic.md` and does not copy it
+- [ ] "Reimagine architecture today" has all four parts from step 2, describes reimagine only, and every statement in it has a cited line in "Each repo today"
 - [ ] `api-contracts` was checked for an existing description of this endpoint
 - [ ] Any Figma link was opened, and the states it shows became frontend acceptance criteria
 - [ ] Every story with frontend work answers all four checklist items: functional ACs, permissions and customer configuration, screen context, and accessibility
@@ -552,7 +636,7 @@ This is your own pass, not an approval. Confirm every line before printing:
 - [ ] The plain summary has no jargon
 - [ ] No Jira issue was created or changed
 
-Then print three things — the file path, the plain summary, and the ticket table — followed
+Then print three things — the two file paths, the plain summary, and the ticket table — followed
 by exactly this:
 
 > This is a proposal, not a plan of record. Nothing has been created in Jira and no
