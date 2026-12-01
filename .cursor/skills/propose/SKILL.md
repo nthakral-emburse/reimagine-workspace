@@ -15,7 +15,7 @@ A Jira key, a Jira URL, or a feature described in plain language.
 - Do not write product code. The only file you produce is `notes/<ticket-id>/proposal.md`, where
   `<ticket-id>` is the lowercased Jira key (e.g. `notes/mer-81951/proposal.md`). The review and
   handoff for the same ticket go in the same folder. The one exception is the Epic's
-  `classic.md`: you add to it what you learn about classic (see "Reading classic").
+  `classic.md`: you add the answers to questions it did not cover (see "Reading classic").
 - `repos/classic/` is read-only. Never stage an edit there.
 - The ticket says what someone wants. Only the code says what exists. Never describe
   current behavior from the ticket text.
@@ -33,42 +33,71 @@ A Jira key, a Jira URL, or a feature described in plain language.
 - `repos/reimagine/enterprise-web` — React SPA
 - `repos/classic/mercury`, `repos/classic/apollo` — current production behavior, read-only
 
+## What `/refine` already did
+
+`/refine` runs once for the Epic. You run once for one ticket. Do not repeat its work.
+
+| | `/refine` did this for the Epic | You do this for the ticket |
+| --- | --- | --- |
+| Classic | Read the classic code for the whole Epic and saved it in `notes/<epic-id>/classic.md` | Read `classic.md`. Ask `classic-reader` only what the file does not answer for this ticket |
+| Reimagine | Took a short look at each repo, enough to split the work. It is in `refine.md` under "Reimagine architecture today" and "Each repo today" | Read the code this ticket changes, in full (step 4). Start from those two sections. Where the code differs from them, the code is right |
+
+A ticket with no refined Epic has neither file. Then you do the reading yourself, for this
+ticket only.
+
 ## Reading classic
 
 Do not read classic files in this conversation. Classic is read only through the
 `classic-reader` subagent.
 
-### First, reuse the Epic's `classic.md`
+### Use the Epic's `classic.md`
 
-`/refine` saves what it learned about classic in `notes/<epic-id>/classic.md`. Use it
-before dispatching anything, in this order:
+Follow these steps in order, before dispatching anything:
 
-1. **Find it.** The Epic folder is the one whose `refine.md` lists this ticket's key in
-   its ticket table, or whose name starts with the lowercased key of the ticket's parent
-   Epic. If there is no such folder, or it has no `classic.md`, go to "When there is no
-   `classic.md`".
-2. **Read it in full**, including "Could not determine".
-3. **Check it is current.** Compare the commit recorded for each classic repo with that
-   repo's commit now (`mani run shas` prints them). If one differs, ask `classic-reader`
-   which of the files cited under "Findings" changed between the two commits, and have it
-   read only those again.
-4. **List what this ticket needs from classic.** Write each question as one line, and
-   mark it "answered", with the part of `classic.md` that answers it, or "not answered".
-5. **Dispatch `classic-reader` only for the questions marked "not answered".** That
-   includes anything under "Could not determine" that this ticket depends on. If every
-   question is answered, dispatch nothing.
-6. **Add what you learn to `classic.md`:** the new cited lines under "Findings", a
-   correction where the code differs from the file, and a row in "What was read" with
-   today's date, the commit and this ticket's key. Leave the parts you did not re-read
-   as they are.
+1. **Find the Epic folder.** It is the folder under `notes/` whose `refine.md` lists this
+   ticket's key in its ticket table, or whose name starts with the lowercased key of the
+   ticket's parent Epic.
+2. **Look for `classic.md` in it.** If there is no Epic folder, or no `classic.md` in it,
+   go to "When there is no `classic.md`" and skip the rest of this list.
+3. **Read `classic.md` in full.**
+4. **Check whether classic changed since the file was written.** "What was read", at the
+   top of the file, gives the commit of each classic repo on the day it was read.
+   `mani run shas` prints the commit of each repo today. For each repo:
+   - The two commits are the same: the repo has not changed. Use what the file says.
+   - The two commits differ: the repo was updated after the file was written, so a
+     statement in the file may be out of date. Ask `classic-reader` one question: which
+     of the files listed under "Findings" changed between the two commits? Have it read
+     those files again, and no others. If none of them changed, use what the file says.
+5. **List what this ticket needs to know about classic,** one line per question. Mark
+   each line with one of these, and do what its row says:
+
+   | Mark | When | What you do |
+   | --- | --- | --- |
+   | Answered | A part of `classic.md` answers it | Use it. Do not ask `classic-reader` |
+   | Not answered | The file says nothing about it | Ask `classic-reader` this one question |
+   | Could not determine | The file lists it under "Could not determine" | Do not ask again. `/refine` already looked, and the code did not answer it. Add it to the proposal's open questions with what the file says would settle it |
+
+   If no line is marked "Not answered", dispatch nothing.
+6. **Add what you learned to `classic.md`:** the new cited lines under "Findings", a
+   correction where step 4 found that the code differs from the file, and a row in "What
+   was read" with today's date, the commit and this ticket's key. Change nothing else in
+   the file.
 7. **In the proposal, point to `classic.md`.** Name the part that holds each classic rule
-   this ticket depends on. Do not restate the file.
+   this ticket depends on. Do not copy the file.
 
 ### When there is no `classic.md`
 
-Dispatch the `classic-reader` subagent once per classic repo and work from its report.
-Brief it with the feature and any known entry points from
-`notes/survey/mercury-routes.csv`.
+`/refine` writes `classic.md`. When the file is missing, `/refine` has not been run for
+this Epic, or it was run before it wrote this file.
+
+1. **The ticket has a parent Epic:** stop. Tell the person that the Epic has no
+   `classic.md` and that `/refine <epic-key>` writes it. Go on only if they tell you to
+   continue without it.
+2. **The ticket has no Epic, or the person told you to continue:** dispatch
+   `classic-reader` once per classic repo, for this ticket only, and work from its
+   report. Brief it with the feature and any known entry points from
+   `notes/survey/mercury-routes.csv`. Do not write a `classic.md`. Only `/refine` creates
+   that file.
 
 ### How to brief `classic-reader`
 
@@ -118,8 +147,12 @@ Sequencing is decided later, in step 6. You may recommend one surface goes first
 You may not skip surveying a surface because you plan to sequence it later.
 
 For classic, the Epic's `classic.md` is the survey. Follow "Reading classic": reuse the
-file, and dispatch `classic-reader` only for what it does not answer. The reimagine repos are
-always read fresh. They change every day, and `classic.md` says nothing about them.
+file, and dispatch `classic-reader` only for what it does not answer.
+
+The reimagine repos are always read from the code, because they change every day. When
+the Epic has a `refine.md`, start from its "Reimagine architecture today" and "Each repo
+today" sections, then open the files this ticket changes. Where the code differs from
+`refine.md`, the code is right.
 
 To learn a repo quickly: read its `AGENTS.md` and `.cursor/rules/*.mdc` first, then
 confirm against source. Rules describe intent; source describes reality.
@@ -236,8 +269,10 @@ fails, go back.
 - Every non-obvious shape decision is stated explicitly with a rationale
 - Any Confluence or prior design found in step 2 is named, with conflicts called out
 - If the Epic has a `classic.md`, it was read before anything was dispatched,
-  `classic-reader` was asked only the questions it does not answer, and what was learned
-  was added to it
+  `classic-reader` was asked only the questions marked "Not answered", and the answers
+  were added to the file
+- If the Epic has no `classic.md`, the person was told and said to continue without it,
+  or the ticket has no Epic
 
 ### 8. Stop
 Print the file path and the plain summary. Then print:

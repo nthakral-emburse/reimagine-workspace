@@ -233,7 +233,11 @@ The file ends with two sections:
 
 - **Findings.** The cited lines from the `classic-reader` reports, grouped by repo. Each
   one is a statement with a file path and line number.
-- **Could not determine.** Everything the reader could not find or could not cite.
+- **Could not determine.** Everything the reader could not find or could not cite. Each
+  item says what would settle it: a person, a log query, a database check, or a repo that
+  is not in the workspace. Each item is also an open question or a spike in `refine.md`,
+  so it gets an answer before the stories that depend on it start. `/propose` does not
+  look for it again.
 
 Rules for this file:
 
@@ -251,14 +255,19 @@ to five sentences on how classic does it, and a link to `classic.md`.
 
 #### When `classic.md` already exists
 
+Do not survey classic again. Bring the file up to date:
+
 1. Read it in full.
-2. Compare the commit recorded for each classic repo with that repo's commit now
-   (`mani run shas` prints them).
-3. If a commit differs, ask `classic-reader` which of the files cited under "Findings"
-   changed between the two commits, and have it read only those again.
-4. Ask `classic-reader` only for what the file does not answer for this Epic's scope,
-   including anything under "Could not determine" that the split depends on.
-5. Update the file: correct what changed, add the new cited lines under "Findings", and
+2. Check whether classic changed since the file was written. "What was read", at the top
+   of the file, gives the commit of each classic repo on the day it was read.
+   `mani run shas` prints the commit of each repo today. For each repo:
+   - The two commits are the same: the repo has not changed. Keep what the file says.
+   - The two commits differ: the repo was updated after the file was written, so a
+     statement in the file may be out of date. Ask `classic-reader` one question: which
+     of the files listed under "Findings" changed between the two commits? Have it read
+     those files again, and no others.
+3. Ask `classic-reader` only for what the file does not answer for this Epic's scope.
+4. Update the file: correct what changed, add the new cited lines under "Findings", and
    add a row to "What was read" with today's date and the commit.
 
 ### Reimagine architecture today — one section, written from the survey
@@ -608,6 +617,7 @@ This is your own pass, not an approval. Confirm every line before printing:
 
 - [ ] Every new repo the Epic touches has a "today" section citing two or more of its own files
 - [ ] `classic.md` exists, starts with the commits that were read, has all six parts, and every statement in them has a cited line under "Findings"
+- [ ] Every item under "Could not determine" in `classic.md` says what would settle it, and is an open question or a spike in `refine.md`
 - [ ] `refine.md` has a short "Classic behaviour" section that links to `classic.md` and does not copy it
 - [ ] "Reimagine architecture today" has all four parts from step 2, describes reimagine only, and every statement in it has a cited line in "Each repo today"
 - [ ] `api-contracts` was checked for an existing description of this endpoint
