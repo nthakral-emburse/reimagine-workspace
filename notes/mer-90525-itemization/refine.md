@@ -816,6 +816,8 @@ PUT /v1/expense-reports/002d6d4c-c531-474a-ba2d-aacc85812aeb/line-items/a5f3c1e0
 | T5 | MER-89780 | Apply one explanation to sibling children | enterprise-web | M |
 | T6 | MER-90666 | Itemization review and clearer actions | enterprise-web | M |
 
+**Added on 2026-12-03:** T7, MER-95750, "Make converted child amounts add up to the parent amount" (enterprise-web-aggregator, S). No ticket held the currency rounding fix. See "Tickets" at the end.
+
 **Tickets that fold into another**
 
 | Ticket | Folds into | Why |
@@ -1067,12 +1069,26 @@ The ticket's eight criteria stand, except number 8, which is open question 4. In
 
 ## Order of work
 
+Updated on 2026-12-03 with the Jira keys and T7. Tickets in the same step can be done at the same time.
+
+| Step | Ticket | What | Can start when |
+| --- | --- | --- | --- |
+| 1 | T1, MER-91638 | Design and contract | Now. It is in progress |
+| 2 | T2, MER-74765 | Backend: create and update children in one call | The contract is merged and released |
+| 2 | T3 part 1, MER-76607 | One child at a time, with the panel | The contract is merged. It uses only endpoints that exist today |
+| 3 | T3 parts 2 and 3, MER-76607 | Nightly charges, then children follow the parent | T2 is done. The nightly form also needs the design (open question 5) |
+| 3 | T7, MER-95750 | Currency rounding fix | T2 is done and open question 7 is answered |
+| 3 | T5, MER-89780 | Apply one explanation to sibling children | T2 is done, children can be opened (T3 part 1), and the single explanation flow from MER-75651 is deployed. On 2026-12-03 MER-75651 is "Deployment Blocked". The control also needs the design (open question 5) |
+| 3 | T6, MER-90666 | Review and clearer actions | T3 part 1 is done and the design is signed off (open question 5). Its AI status waits for open question 1 |
+| 4 | T4, MER-75607 | Folio itemization | T2 and T3 are done and open question 1 is answered. Its first piece is its own contract change |
+
 ```
-T1 contract (MER-91638)
+T1 design and contract (MER-91638)
  |
- +-- T2 aggregator (MER-74765) --+-- T3 parts 2 and 3: nightly charges, children follow the parent
- |                               +-- T5 apply to all (MER-89780)   also needs T3
- |                               +-- T4 folio (MER-75607)          also needs T3 and open question 1
+ +-- T2 backend (MER-74765) --+-- T3 parts 2 and 3: nightly charges, children follow the parent
+ |                            +-- T7 currency rounding fix (MER-95750)   also needs open question 7
+ |                            +-- T5 apply to all (MER-89780)            also needs T3 part 1
+ |                            +-- T4 folio (MER-75607)                   also needs T3 and open question 1
  |
  +-- T3 part 1 (MER-76607): one child at a time, with the panel --- T6 review (MER-90666)
 ```
@@ -1080,7 +1096,9 @@ T1 contract (MER-91638)
 - **First:** T1. Everything depends on the merged contract.
 - **In parallel after T1:** T2 and T3 part 1. T3 part 1 uses only endpoints that exist today.
 - **First story that delivers something visible:** T3 part 1. People can itemize one child at a time and see the panel.
-- **Blocked by a question, not by code:** T4 (open question 1) and the nightly form in T3 (open question 5).
+- **Blocked by a question, not by code:** T4 (open question 1), T7 (open question 7) and the nightly form in T3 (open question 5).
+- **No work of their own:** MER-76905 and MER-89815. T2 covers both.
+- **In Jira,** MER-76607 is one ticket, so it shows as blocked by MER-74765. Only its parts 2 and 3 are.
 
 ## Risks
 
@@ -1144,3 +1162,30 @@ T1 contract (MER-91638)
 
 No ticket is created.
 
+
+## Tickets
+
+Jira was updated on 2026-12-03. The design was still in review that day, so every comment says details can change.
+
+| Proposed | Jira key | What was done | Title |
+| --- | --- | --- | --- |
+| T1 | MER-91638 | Kept. Comment added with the status and the open questions | [Technical Design for Itemization](https://emburse.atlassian.net/browse/MER-91638) |
+| T2 | MER-74765 | Updated. New title and description with scope and acceptance criteria. A comment keeps the old description | [[BE] Create and update child line items in one call](https://emburse.atlassian.net/browse/MER-74765) |
+| T3 | MER-76607 | Kept. Comment added | [Hotel Manual Itemization](https://emburse.atlassian.net/browse/MER-76607) |
+| T4 | MER-75607 | Kept. Comment added | [Hotel Folio Itemization](https://emburse.atlassian.net/browse/MER-75607) |
+| T5 | MER-89780 | Kept. Comment added | [Apply warning explanations in bulk to itemized hotel lines](https://emburse.atlassian.net/browse/MER-89780) |
+| T6 | MER-90666 | Kept. Comment added | [Hotel itemization UX improvements](https://emburse.atlassian.net/browse/MER-90666) |
+| T7 | MER-95750 | Created | [Make converted child amounts add up to the parent amount](https://emburse.atlassian.net/browse/MER-95750) |
+| - | MER-76905 | Linked to T2 with "relates to", and a comment added. Not closed | [Add POST /expenseReports/{headerID}/lineItemGroup API for EWA](https://emburse.atlassian.net/browse/MER-76905) |
+| - | MER-89815 | Not changed. It has an assignee | [[BE] Sibling child LineItem update](https://emburse.atlassian.net/browse/MER-89815) |
+
+**T7 is new.** The Epic lists "the converted child amounts add up to the converted parent amount" under Definition of Success, T2 leaves the currency rounding fix out, and no other story held it. It waits for T2 and for the answer to open question 7.
+
+**"Blocks" links added:** MER-74765 blocks MER-76607, MER-75607, MER-89780 and MER-95750. MER-76607 blocks MER-75607, MER-89780 and MER-90666. MER-91638 blocks MER-95750. MER-91638 already blocked the other five.
+
+**Where this differs from "What approving this split will change in Jira" above**
+
+1. MER-74765 got a new title and description, not only a comment. Its old description had no scope and no acceptance criteria.
+2. One ticket was created (T7).
+3. MER-76905 is linked with "relates to", not "duplicates". A comment on it from 2026-11-04 says the endpoint is also needed for Mileage, and this contract only creates children under a parent line item.
+4. MER-89815 has no link and no comment yet.
